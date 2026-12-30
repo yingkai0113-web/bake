@@ -293,7 +293,10 @@ textarea.text{font-family:var(--sans);margin-top:10px;resize:vertical}
 .cdn{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted);min-width:56px;text-align:right}
 .cdn b{font-size:22px;color:var(--ink)}
 .cell.miss{background:var(--bad-2);border-color:var(--bad-2);color:var(--bad)}
-@media print{.navbar,.whobox{display:none!important}}
+.btn.sw{border:2px solid var(--accent);color:var(--accent);font-weight:900}
+.pvbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:10px 16px;margin:-6px 0 16px;font-size:14px}
+.pvbar .sp{flex:1}.pvbar .btn{background:var(--surface);color:var(--accent);border:0;font-weight:900}
+@media print{.navbar,.whobox,.pvbar{display:none!important}}
 </style>
 
 <div class="wrap">
@@ -305,9 +308,10 @@ textarea.text{font-family:var(--sans);margin-top:10px;resize:vertical}
       <button data-th="dark" aria-pressed="false">黑底</button>
       <button data-th="auto" aria-pressed="true">跟隨系統</button>
     </div>
-    <div class="whobox" id="whoBox" hidden><span id="who"></span><button class="btn sm" id="logoutBtn">登出</button></div>
+    <div class="whobox" id="whoBox" hidden><span id="who"></span><button class="btn sm sw" id="swBtn" hidden>切換到學生畫面</button><button class="btn sm" id="logoutBtn">登出</button></div>
     </div>
   </header>
+  <div class="pvbar" id="pvBar" hidden><b>老師預覽中：你看到的是學生畫面</b><span>你在這裡交的模擬試題記在「老師」名下，不會算進學生成績。</span><span class="sp"></span><button class="btn sm" id="pvBack">回到老師畫面</button></div>
   <nav class="modes navbar" id="nav" aria-label="功能" hidden></nav>
 
   <!-- SETUP -->
@@ -929,7 +933,13 @@ function relogin(msg){
     drawGbtn($('#regbtn'),async cred=>{if(await doLogin(cred,$('#reMsg'))){ov.hidden=true;res()}});
   });
 }
-$('#logoutBtn').onclick=async()=>{try{await api('logout')}catch(e){}setSess('');WEB.me=null;try{google.accounts.id.disableAutoSelect()}catch(e){}loginScreen('')};
+function setPreview(on){
+  if(Q&&!Q.done&&!$('#quizView').hidden){alert2('作答中不能切換，請先交卷或放棄這一回。');return}
+  WEB.preview=on;resOpen.clear();enter();
+}
+$('#swBtn').onclick=()=>setPreview(true);
+$('#pvBack').onclick=()=>setPreview(false);
+$('#logoutBtn').onclick=async()=>{WEB.preview=false;try{await api('logout')}catch(e){}setSess('');WEB.me=null;try{google.accounts.id.disableAutoSelect()}catch(e){}loginScreen('')};
 
 /* ---------- 導覽 ---------- */
 const NAV={
@@ -939,8 +949,10 @@ const NAV={
 function hideNav(){$('#nav').hidden=true;$('#whoBox').hidden=true}
 function renderNavBar(){
   const me=WEB.me;$('#nav').hidden=false;$('#whoBox').hidden=false;
-  $('#who').textContent=me.role==='teacher'?`${me.name} 老師`:`${me.cls} ${me.seat} 號　${me.name}`;
-  $('#nav').innerHTML=NAV[me.role].map(([k,l])=>`<button data-nav="${k}" aria-pressed="${WEB.view===k}">${l}</button>`).join('');
+  const T=me.role==='teacher',pv=T&&WEB.preview;
+  $('#who').textContent=pv?`老師預覽　${me.name}`:T?`${me.name} 老師`:`${me.cls} ${me.seat} 號　${me.name}`;
+  $('#swBtn').hidden=!T||pv;$('#pvBar').hidden=!pv;
+  $('#nav').innerHTML=NAV[pv?'student':me.role].map(([k,l])=>`<button data-nav="${k}" aria-pressed="${WEB.view===k}">${l}</button>`).join('');
   $('#nav').querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>nav(b.dataset.nav));
 }
 function nav(k){
@@ -961,7 +973,7 @@ function askLeave(k){
 WEB.home=()=>{if(!WEB.me){show('setup');return}if(WEB.back==='home'){renderHome();show('home')}else show('setup')};
 function enter(){
   const me=WEB.me;
-  if(me.role==='teacher'){WEB.view='tres';renderNavBar();loadResults()}
+  if(me.role==='teacher'&&!WEB.preview){WEB.view='tres';renderNavBar();loadResults()}
   else{WEB.view='home';WEB.back='home';renderNavBar();renderHome();show('home')}
 }
 function busy(el,msg){el.innerHTML=`<div class="loading">${msg||'讀取中…'}</div>`}

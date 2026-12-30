@@ -1,0 +1,1216 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>烘焙丙級學科題庫｜員林農工</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>window.BAKE_CFG={"backend":"https://script.google.com/macros/s/AKfycbylRNEVAErvZUlyUuN2dvpubqPiFHDGISqvYXGPD-P3J2WBOGw_xTR0TbBGUh0ajRB_/exec","clientId":"464168761979-8jfd9ut1fjpst60hqlsva6peopvol2n6.apps.googleusercontent.com"};</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<style>
+:root{
+  --bg:#F2F4F1; --surface:#FFFFFF; --surface-2:#E8EEEA; --ink:#1B2927; --muted:#5A6B67; --line:#D3DCD7;
+  --accent:#0E5E58; --accent-2:#DCEDEA; --accent-ink:#FFFFFF;
+  --wheat:#B87A12; --wheat-2:#FBEFD6; --ok:#2B7A4B; --ok-2:#E1F2E7; --bad:#BD3A30; --bad-2:#FBE6E3;
+  --paper:#FFFFFF; --paper-ink:#111111;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --kai:"DFKai-SB","BiauKai","標楷體","TW-Kai","Noto Serif TC",serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#111816; --surface:#19221F; --surface-2:#222E2B; --ink:#E4ECE9; --muted:#98ABA6; --line:#2E3D39;
+    --accent:#52B5AB; --accent-2:#1D3533; --accent-ink:#08201D;
+    --wheat:#E2A63C; --wheat-2:#3A2E17; --ok:#5DC28A; --ok-2:#1A3326; --bad:#EF7468; --bad-2:#3A1F1C;
+    --paper:#F7F7F4; --paper-ink:#111111;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111816; --surface:#19221F; --surface-2:#222E2B; --ink:#E4ECE9; --muted:#98ABA6; --line:#2E3D39;
+  --accent:#52B5AB; --accent-2:#1D3533; --accent-ink:#08201D;
+  --wheat:#E2A63C; --wheat-2:#3A2E17; --ok:#5DC28A; --ok-2:#1A3326; --bad:#EF7468; --bad-2:#3A1F1C;
+  --paper:#F7F7F4; --paper-ink:#111111;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+img{max-width:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;padding-inline:16px;padding-block:0 48px}
+.wrap{max-width:1080px;margin:0 auto}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance;margin:0}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:18px 14px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand h1{font-size:22px;font-weight:900;letter-spacing:.02em}
+.brand .code{font-size:12px;color:var(--muted);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.topr{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.thm button{padding:5px 12px;font-size:13px}
+.modes{display:flex;background:var(--surface-2);border-radius:999px;padding:3px}
+.modes button{border:0;background:transparent;padding:7px 16px;border-radius:999px;font-weight:500;color:var(--muted)}
+.modes button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+/* setup */
+.setup{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.setup{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.panel h2{font-size:17px;margin-bottom:4px}
+.hint{color:var(--muted);font-size:13px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:13px}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.group{margin-top:14px}
+.ghead{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line);font-weight:700;font-family:var(--serif)}
+.ghead .tot{margin-left:auto;font-family:var(--sans);font-weight:400;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:22px minmax(0,1fr) auto 64px;gap:10px;align-items:center;padding:7px 4px;border-bottom:1px dashed var(--line)}
+.row label{cursor:pointer;min-width:0}
+.row .no{font-size:12px;color:var(--muted);margin-right:6px;font-variant-numeric:tabular-nums}
+.row .sub{display:block;font-size:12px;color:var(--muted)}
+.row .bank{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.row .take{width:64px;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent)}
+.row input.take{border:1px solid var(--line);border-radius:6px;padding:3px 6px;background:var(--surface);color:var(--ink);font-weight:500}
+.row.off{opacity:.55}
+.row.off .take{color:var(--muted);font-weight:400}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);margin:0}
+.field{margin-top:16px}
+.field > .lbl{font-weight:700;font-size:14px;margin-bottom:6px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.num{width:90px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--surface);font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.text{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--surface)}
+.check{display:flex;gap:8px;align-items:flex-start;margin-top:10px;cursor:pointer}
+.check input{margin-top:3px}
+.sumline{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.big{font-family:var(--serif);font-size:30px;font-weight:900;font-variant-numeric:tabular-nums}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 16px;font-weight:500}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.wide{width:100%;padding:12px;font-size:16px;margin-top:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.warn{color:var(--bad);font-size:13px;margin-top:6px}
+.mockbox{border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;background:var(--surface)}
+.mockbox.on{border-color:var(--accent);background:var(--accent-2)}
+.mockhd{display:flex;gap:10px;align-items:center;font-weight:700;font-size:16px;cursor:pointer}
+.mockbox.on .mockhd{color:var(--accent)}
+.mockbox .hint{margin:2px 0 8px 27px}
+.mtable{width:100%;border-collapse:collapse;font-size:13px;background:var(--surface);border-radius:6px;overflow:hidden}
+.mtable th,.mtable td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}
+.mtable th{font-size:12px;color:var(--muted);font-weight:500;background:var(--surface-2)}
+.mtable .n{text-align:right;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mtable .msub td{font-size:12px;color:var(--muted);padding:2px 8px 5px 18px}
+.lock{background:var(--wheat-2);color:var(--wheat);border-radius:6px;padding:8px 12px;font-size:13px;font-weight:700;margin-top:10px}
+
+/* quiz */
+.qbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.qbar .prog{font-family:var(--serif);font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.qbar .prog small{font-size:14px;color:var(--muted);font-weight:500}
+.meter{flex:1;min-width:120px;height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);transition:width .2s}
+.timer{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.qlayout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start}
+@media (max-width:820px){.qlayout{grid-template-columns:1fr}}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.tag{display:inline-block;font-size:12px;color:var(--accent);background:var(--accent-2);border-radius:4px;padding:2px 8px;margin-bottom:10px}
+.stem{font-family:var(--serif);font-size:19px;font-weight:500;line-height:1.7}
+.stemimg{margin-top:10px;max-height:180px}
+.opts{display:grid;gap:8px;margin-top:18px}
+.opt{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:9px;padding:10px 12px;font-size:16px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);font-weight:700;font-size:18px}
+.cn{font-size:1.3em;line-height:1;vertical-align:-.08em}
+.opt img{max-height:90px;background:#fff;border-radius:4px}
+.opt.sel{border-color:var(--accent);background:var(--accent-2)}
+.opt.sel .k{background:var(--accent);color:var(--accent-ink)}
+.opt.right{border-color:var(--ok);background:var(--ok-2)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-2)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.qfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.flag{display:flex;align-items:center;gap:8px;border:1.5px dashed var(--wheat);color:var(--wheat);background:transparent;border-radius:8px;padding:8px 14px;font-weight:700}
+.flag[aria-pressed="true"]{border-style:solid;background:var(--wheat-2)}
+.flag .box{width:16px;height:16px;border:2px solid currentColor;border-radius:3px;display:grid;place-items:center;font-size:12px;line-height:1}
+.navbtns{display:flex;gap:8px}
+.side{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}
+.side h3{font-size:14px;margin-bottom:10px;font-family:var(--sans)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:5px;max-height:320px;overflow:auto;padding:2px}
+.cell{position:relative;height:34px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:13px;font-variant-numeric:tabular-nums}
+.cell.done{background:var(--accent-2);border-color:var(--accent-2);color:var(--accent);font-weight:700}
+.cell.cur{outline:2px solid var(--accent);outline-offset:0}
+.cell.fl::after{content:"";position:absolute;right:-1px;top:-1px;border-top:10px solid var(--wheat);border-left:10px solid transparent;border-top-right-radius:6px}
+.cell.ok{background:var(--ok-2);color:var(--ok);border-color:var(--ok-2)}
+.cell.ng{background:var(--bad-2);color:var(--bad);border-color:var(--bad-2)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
+.keys{font-size:12px;color:var(--muted);margin-top:10px}
+kbd{font-family:var(--sans);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--surface-2)}
+.confirm{margin-top:14px;border:1px solid var(--wheat);background:var(--wheat-2);border-radius:8px;padding:12px}
+.confirm p{margin:0 0 10px}
+
+/* result */
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+@media (max-width:640px){.score{grid-template-columns:1fr}}
+.dial{font-family:var(--serif);font-weight:900;font-size:72px;line-height:1;font-variant-numeric:tabular-nums}
+.dial small{font-size:22px;margin-left:4px}
+.pass{display:inline-block;margin-top:8px;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.pass.y{background:var(--ok-2);color:var(--ok)}
+.pass.n{background:var(--bad-2);color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{border-left:3px solid var(--line);padding:2px 10px}
+.stat b{display:block;font-size:24px;font-family:var(--serif);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.stat.s-ok{border-color:var(--ok)} .stat.s-bad{border-color:var(--bad)} .stat.s-fl{border-color:var(--wheat)}
+.breakdown{margin-top:18px;display:grid;gap:8px}
+.bk{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:13px}
+@media (max-width:640px){.bk{grid-template-columns:minmax(0,1fr) 64px}.bk .bar{grid-column:1/-1;grid-row:2}}
+.bar{height:8px;background:var(--bad-2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.bk .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:26px 0 14px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;padding:9px 14px;border-bottom:2px solid transparent;color:var(--muted);font-weight:500}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
+.tabs .n{font-variant-numeric:tabular-nums;font-size:12px;background:var(--surface-2);border-radius:99px;padding:1px 7px;margin-left:4px}
+.rv{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:10px}
+.rv .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;font-size:12px;color:var(--muted)}
+.rv .qn{font-family:var(--serif);font-weight:900;font-size:16px;color:var(--ink)}
+.badge{border-radius:4px;padding:1px 7px;font-weight:700;font-size:12px}
+.badge.ok{background:var(--ok-2);color:var(--ok)} .badge.ng{background:var(--bad-2);color:var(--bad)} .badge.fl{background:var(--wheat-2);color:var(--wheat)} .badge.na{background:var(--surface-2);color:var(--muted)}
+.rv .stem{font-size:16px}
+.rv ol{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
+.rv li{display:flex;gap:8px;align-items:center;padding:4px 8px;border-radius:6px;font-size:15px}
+.rv li img{max-height:60px;background:#fff}
+.rv li.right{background:var(--ok-2);color:var(--ok);font-weight:700}
+.rv li.wrong{background:var(--bad-2);color:var(--bad);text-decoration:line-through}
+.rv li .who{margin-left:auto;font-size:12px;text-decoration:none;font-weight:500;white-space:nowrap}
+.empty{color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:var(--r)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+
+/* paper */
+.ptools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.ptools .sp{flex:1}
+.msg{font-size:13px;color:var(--muted)}
+.paperwrap{overflow-x:auto;background:var(--surface-2);border-radius:var(--r);padding:18px}
+.paper{background:var(--paper);color:var(--paper-ink);font-family:var(--kai);margin:0 auto;max-width:1240px;padding:28px 32px;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.fit{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:4px}
+.fit.bad{color:var(--bad)}
+.paper{--pfs:15px}
+.paper .pt{text-align:center;font-weight:700;font-size:19px;margin:0}
+.paper .ps{text-align:center;font-size:11px;margin:2px 0}
+.paper .pn{text-align:center;font-size:var(--pfs);margin:4px 0 14px}
+.paper .cols{columns:2;column-gap:34px}
+@media (max-width:820px){.paper .cols{columns:1}}
+.pq{break-inside:avoid;display:grid;grid-template-columns:3.9em minmax(0,1fr);font-size:var(--pfs);line-height:1.55;padding:2px 0 6px;position:relative}
+.pq b{font-weight:700}
+.pq .po{display:block}
+.pq img{vertical-align:middle;max-height:44px;margin:2px 0}
+.pq img.si{display:block;max-height:90px}
+.pq .swap{position:absolute;right:0;top:0;opacity:0;border:1px solid #bbb;background:#fff;color:#333;border-radius:5px;font-size:12px;padding:1px 8px;font-family:var(--sans)}
+.pq:hover .swap,.pq .swap:focus{opacity:1}
+.pq.flash{animation:fl 1s}
+@keyframes fl{from{background:#fff3c4}to{background:transparent}}
+.pq .ans{color:#b00020;font-weight:900;font-size:1.45em;line-height:1}
+.paper .ahead{text-align:center;font-weight:700;font-size:calc(var(--pfs) + 3px);margin:10px 0 6px}
+.atable{border-collapse:collapse;width:100%;font-size:var(--pfs);break-inside:avoid}
+.atable td{border:1px solid #333;padding:2px 4px;text-align:center;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  body{background:#fff;padding:0}
+  .top,.ptools,.swap,#setupView,#quizView,#resultView{display:none!important}
+  .paperwrap{background:none;padding:0;overflow:visible}
+  .paper{box-shadow:none;max-width:none;padding:0}
+  .paper .cols{columns:2}
+  @page{size:B4 landscape;margin:12mm}
+}
+
+/* ---------- 網頁版 ---------- */
+.navbar{width:max-content;max-width:100%;overflow-x:auto;margin:-8px 0 18px}
+.navbar button{white-space:nowrap}
+.whobox{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.btn.sm{padding:4px 10px;font-size:13px}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.big2{padding:14px 22px;font-size:17px;white-space:nowrap}
+.loginbox{max-width:460px;margin:8vh auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:30px 26px;text-align:center}
+.loginbox h2{font-size:24px;margin-bottom:6px}
+.gbtn{display:flex;justify-content:center;margin:20px 0 10px;min-height:44px}
+.lmsg{font-size:14px;min-height:20px;color:var(--muted)}
+.lmsg.bad{color:var(--bad);font-weight:700}
+.small{font-size:12px;margin-top:16px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:grid;place-items:center;padding:16px}
+.overlay .loginbox{margin:0}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:120;font-size:14px;max-width:90vw}
+.loading{padding:40px;text-align:center;color:var(--muted)}
+.errbox{padding:20px;border:1px solid var(--bad);background:var(--bad-2);color:var(--bad);border-radius:10px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:16px}
+.tcard{border:2.5px solid var(--wheat);background:var(--wheat-2);border-radius:12px;padding:16px 18px}
+.tcard.done{border-color:var(--ok);background:var(--ok-2)}
+.tcard.late{border-color:var(--bad);background:var(--bad-2)}
+.tcard .tt{font-size:18px;font-weight:900;font-family:var(--serif)}
+.tcard.done .tt{color:var(--ok)}
+.dots{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.dot{width:44px;height:44px;border-radius:50%;border:3px solid var(--wheat);display:grid;place-items:center;font-weight:900;font-size:18px;color:var(--wheat);background:var(--surface)}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.tmsg{font-size:15px}
+.startbox{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.startbox>div{flex:1;min-width:240px}
+.tw{overflow-x:auto}
+.dt{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+.dt th,.dt td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;white-space:nowrap}
+.dt th{background:var(--surface-2);color:var(--muted);font-weight:500;font-size:13px}
+.dt.in{margin:4px 0 8px;background:var(--surface)}
+.s-ok{color:var(--ok);font-weight:900}.s-bad{color:var(--bad);font-weight:700}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--ok-2);color:var(--ok)}.pill.no{background:var(--bad-2);color:var(--bad)}.pill.mid{background:var(--wheat-2);color:var(--wheat)}
+.rtool{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.rtool .sp,.actions .sp{flex:1}
+.lbl2{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.lbl2 select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--surface);color:var(--ink);font-size:15px;max-width:260px}
+.srow{cursor:pointer}.srow:hover td{background:var(--accent-2)}
+.drow td{background:var(--surface-2);white-space:normal}
+.scs{white-space:normal!important;max-width:320px}
+.dw{color:var(--bad);margin-left:2px}
+.devwarn{margin-top:10px;background:var(--bad-2);color:var(--bad);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:700}
+.tkrow{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+textarea.text{font-family:var(--sans);margin-top:10px;resize:vertical}
+.savenote{background:var(--surface-2);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-weight:700;line-height:1.7}
+.savenote.ok{background:var(--ok-2);color:var(--ok)}
+.savenote.bad{background:var(--bad-2);color:var(--bad)}
+.qmode{margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap}
+.mtag{display:inline-block;border-radius:6px;padding:3px 10px;font-size:13px;font-weight:700;background:var(--accent-2);color:var(--accent)}
+.mtag.t{background:var(--wheat-2);color:var(--wheat)}
+.mtag.p{background:var(--surface-2);color:var(--muted)}
+.cdrow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.cdbar{flex:1;height:10px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.cdbar i{display:block;height:100%;background:var(--accent);transition:width .2s linear}
+.cdbar i.low{background:var(--bad)}
+.cdn{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted);min-width:56px;text-align:right}
+.cdn b{font-size:22px;color:var(--ink)}
+.cell.miss{background:var(--bad-2);border-color:var(--bad-2);color:var(--bad)}
+@media print{.navbar,.whobox{display:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><h1>烘焙食品丙級　學科題庫</h1><span class="code">07700 · 共 <span id="bankTotal"></span> 題</span></div>
+    <div class="topr">
+    <div class="modes thm" role="group" aria-label="畫面顏色">
+      <button data-th="light" aria-pressed="false">白底</button>
+      <button data-th="dark" aria-pressed="false">黑底</button>
+      <button data-th="auto" aria-pressed="true">跟隨系統</button>
+    </div>
+    <div class="whobox" id="whoBox" hidden><span id="who"></span><button class="btn sm" id="logoutBtn">登出</button></div>
+    </div>
+  </header>
+  <nav class="modes navbar" id="nav" aria-label="功能" hidden></nav>
+
+  <!-- SETUP -->
+  <section id="setupView" class="view" hidden>
+    <div class="setup">
+      <div class="panel">
+        <h2>1　選擇範圍</h2>
+        <div class="hint">依題庫檔案順序排列：烘焙食品專業科目在前，共同科目在後。</div>
+        <div class="lock" id="mockLock" hidden>已勾選「學科模擬試題」：範圍和題數依正式考試比例自動設定，不用另外勾。</div>
+        <div class="quick">
+          <button class="chip" data-q="all">全選</button>
+          <button class="chip" data-q="pro">只選專業科目</button>
+          <button class="chip" data-q="com">只選共同科目</button>
+          <button class="chip" data-q="none">清除</button>
+        </div>
+        <div id="scope"></div>
+      </div>
+
+      <div class="panel">
+        <h2>2　題數與出題方式</h2>
+        <div class="mockbox" id="mockBox"><label class="mockhd"><input type="checkbox" id="mockChk"><span>學科模擬試題（比照正式考試 80 題）</span></label><div class="hint">勾選後自動依下表抽題；取消勾選回到自己選範圍</div><div id="mockTable"></div></div>
+        <div class="field">
+          <span class="lbl">題數</span>
+          <div class="numrow">
+            <input id="count" class="num" type="number" min="1" value="50" inputmode="numeric" aria-label="題數">
+            <div class="seg" id="countChips">
+              <button class="chip" data-n="20">20</button>
+              <button class="chip" data-n="50">50</button>
+              <button class="chip" data-n="80">80</button>
+              <button class="chip" data-n="100">100</button>
+              <button class="chip" data-n="all">全部</button>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl">各工作項目題數</span>
+          <div class="seg">
+            <button class="chip" id="distProp" aria-pressed="true">依題庫比例抽題</button>
+            <button class="chip" id="distCustom" aria-pressed="false">自訂每項題數</button>
+          </div>
+          <div class="hint" id="distHint" style="margin-top:6px">每個工作項目抽的題數依題庫題數比例分配，右側清單可看到分配結果。</div>
+        </div>
+        <div class="field">
+          <span class="lbl">題目順序</span>
+          <div class="seg">
+            <button class="chip" id="ordItem" aria-pressed="true">依工作項目排列</button>
+            <button class="chip" id="ordRand" aria-pressed="false">全部打亂</button>
+          </div>
+        </div>
+        <div id="practiceOpts">
+          <label class="check"><input type="checkbox" id="instant"><span>作答後立即顯示對錯<br><span class="hint">不勾選則全部寫完交卷後才對答案</span></span></label>
+        </div>
+        <div id="teacherOpts" hidden>
+          <div class="field">
+            <label class="lbl" for="ptitle">考卷標題</label>
+            <input id="ptitle" class="text" type="text">
+            <div class="hint">清空會自動帶入「烘焙食品丙級 學科綜合測驗（N題）」；勾選模擬試題時為「學科模擬試題（80題）」</div>
+          </div>
+          <label class="check"><input type="checkbox" id="withAns"><span>「顯示答案」版最後附解答表<br><span class="hint">學生考卷不會有解答表；解答表接在題目後面，一起算在兩頁內</span></span></label>
+        </div>
+        <div class="sumline"><span>共抽出</span><span><span class="big" id="sumN">0</span> 題</span></div>
+        <div class="warn" id="warn" hidden></div>
+        <button class="btn primary wide" id="go">開始練習</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quizView" class="view" hidden>
+    <div id="quizMode" class="qmode"></div>
+    <div class="qbar">
+      <div class="prog" id="prog"></div>
+      <div class="meter"><i id="meter"></i></div>
+      <div class="timer" id="timer">00:00</div>
+    </div>
+    <div class="qlayout">
+      <div>
+        <div class="qcard" id="qcard"></div>
+      </div>
+      <aside class="side">
+        <h3>題目總覽</h3>
+        <div class="grid" id="navgrid"></div>
+        <div class="legend">
+          <span><i style="background:var(--accent-2)"></i>已作答</span>
+          <span><i style="background:var(--wheat)"></i>不確定</span>
+          <span><i></i>未作答</span>
+          <span><i style="background:var(--bad-2)"></i>時間到沒答</span>
+        </div>
+        <div class="keys" id="keysTip"></div>
+        <button class="btn primary wide" id="submit">交卷</button>
+        <div id="confirmBox"></div>
+        <button class="btn wide" id="quit" style="margin-top:8px">放棄這一回</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="resultView" class="view" hidden></section>
+
+  <section id="loginView" class="view" hidden>
+    <div class="loginbox"><h2>烘焙食品丙級　學科題庫</h2><p class="hint">員林農工食品加工科　陳盈愷老師</p><p>請用學校 Google 帳號（<b>學號@ylvs.tw</b>）登入</p>
+    <div id="gbtn" class="gbtn"></div><div id="loginMsg" class="lmsg"></div>
+    <p class="hint small">用手機開的話，請用 Chrome 或 Safari，不要用 LINE 裡面的瀏覽器。</p></div>
+  </section>
+  <section id="homeView" class="view" hidden></section>
+  <section id="tresView" class="view" hidden></section>
+  <section id="ttaskView" class="view" hidden></section>
+  <section id="tstuView" class="view" hidden></section>
+  <section id="ttchView" class="view" hidden></section>
+  <!-- PAPER -->
+  <section id="paperView" class="view" hidden>
+    <div class="ptools">
+      <button class="btn primary" id="dlDocx">下載 Word 考卷</button>
+      <button class="btn" id="dlDocxAns">下載 Word（顯示答案）</button>
+      <button class="btn" id="reroll">整份重新抽題</button>
+      <button class="btn" id="printBtn" hidden>列印</button>
+      <label class="check" style="margin:0"><input type="checkbox" id="showAns"><span>預覽顯示答案</span></label>
+      <span class="sp"></span>
+      <button class="btn" id="backSetup">回到設定</button>
+    </div>
+    <div class="fit" id="fitInfo"></div>
+    <div class="msg" id="pmsg" style="margin-bottom:10px">滑鼠移到題目上可按「換一題」，會從同一個工作項目換一題沒出過的。</div>
+    <div class="paperwrap"><div class="paper" id="paper"></div></div>
+  </section>
+</div>
+
+<div class="overlay" id="relogin" hidden><div class="loginbox"><h2>請重新登入</h2><div id="reMsg" class="lmsg"></div><div id="regbtn" class="gbtn"></div></div></div>
+<div class="toast" id="toast" hidden></div>
+<script src="bank.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const CIRC=['','①','②','③','④'];
+const ITEM=Object.fromEntries(ITEMS.map(it=>[it.id,it]));
+const BY={}; BANK.forEach((q,ix)=>{q.ix=ix;(BY[q.i]||(BY[q.i]=[])).push(q)});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const imgSrc=m=>`data:image/${m.t==='png'?'png':'jpeg'};base64,${m.d}`;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function itemLabel(it){return it.code==='07700'?`工作項目${it.no}　${it.name}`:(it.code==='90010'?`${it.subj}　工作項目${it.no}：${it.name}`:`共同科目　${it.subj}`)}
+
+/* ---------- state ---------- */
+const S={mode:'practice',sel:new Set(ITEMS.filter(i=>i.code==='07700').map(i=>i.id)),count:50,dist:'prop',custom:{},order:'item',instant:false,title:'',withAns:false,mock:false};
+try{const s=JSON.parse(localStorage.getItem('bake-c-set')||'null');if(s){Object.assign(S,s,{sel:new Set(s.sel||[])})}}catch(e){}
+function save(){try{localStorage.setItem('bake-c-set',JSON.stringify({...S,sel:[...S.sel]}))}catch(e){}}
+
+$('#bankTotal').textContent=BANK.length;
+
+/* ---------- allocation ---------- */
+function selItems(){return ITEMS.filter(it=>S.sel.has(it.id))}
+const MOCK=[{codes:['07700'],n:48,pts:60,label:'烘焙食品本職類'},{codes:['90010'],n:16,pts:20,label:'食品安全衛生及營養 90010'},{codes:['90006'],n:4,pts:5,label:'職業安全衛生 90006'},{codes:['90007'],n:4,pts:5,label:'工作倫理與職業道德 90007'},{codes:['90008'],n:4,pts:5,label:'環境保護 90008'},{codes:['90009'],n:4,pts:5,label:'節能減碳 90009'}];
+const MOCK_SCOPE='取材範圍：學科模擬試題，比照正式考試比例（烘焙食品本職類 48 題、食品安全衛生及營養 16 題、職業安全衛生／工作倫理與職業道德／環境保護／節能減碳各 4 題）';
+function propInto(its,N,out){
+  const pool=its.reduce((a,it)=>a+it.n,0);N=Math.min(N,pool);if(!pool)return;
+  const ex=its.map(it=>({it,x:N*it.n/pool}));ex.forEach(e=>out[e.it.id]=Math.floor(e.x));
+  let left=N-ex.reduce((a,e)=>a+out[e.it.id],0);
+  ex.sort((a,b)=>(b.x-Math.floor(b.x))-(a.x-Math.floor(a.x))||b.it.n-a.it.n);
+  for(const e of ex){if(left<=0)break;if(out[e.it.id]<e.it.n){out[e.it.id]++;left--}}
+}
+function mockAlloc(){const out={};MOCK.forEach(g=>propInto(ITEMS.filter(i=>g.codes.includes(i.code)),g.n,out));return out}
+function allocation(){
+  if(S.mock)return mockAlloc();
+  const its=selItems(); const out={};
+  if(S.dist==='custom'){its.forEach(it=>{out[it.id]=Math.max(0,Math.min(it.n,parseInt(S.custom[it.id]??0)||0))});return out}
+  const pool=its.reduce((a,it)=>a+it.n,0); let N=Math.min(Math.max(0,S.count|0),pool);
+  if(!pool)return out;
+  const ex=its.map(it=>({it,x:N*it.n/pool}));
+  ex.forEach(e=>out[e.it.id]=Math.floor(e.x));
+  let left=N-ex.reduce((a,e)=>a+out[e.it.id],0);
+  ex.sort((a,b)=>(b.x-Math.floor(b.x))-(a.x-Math.floor(a.x))||b.it.n-a.it.n);
+  for(const e of ex){if(left<=0)break;if(out[e.it.id]<e.it.n){out[e.it.id]++;left--}}
+  return out;
+}
+function drawQuestions(al){
+  let qs=[];
+  ITEMS.forEach(it=>{const k=al[it.id]||0;if(!k)return;
+    let pick=shuffle(BY[it.id].slice()).slice(0,k);
+    if(S.order==='item')pick.sort((a,b)=>a.n-b.n);
+    qs.push(...pick)});
+  if(S.order==='random')shuffle(qs);
+  return qs;
+}
+function scopeText(){
+  if(S.mock)return MOCK_SCOPE;
+  const its=selItems(); const parts=[];
+  const pro=its.filter(i=>i.code==='07700');
+  if(pro.length===6)parts.push('烘焙食品丙級全部工作項目');
+  else pro.forEach(i=>parts.push(`工作項目${i.no}：${i.name}`));
+  const com=[];
+  ['90006','90007','90008','90009'].forEach(c=>{const i=its.find(x=>x.code===c);if(i)com.push(i.subj)});
+  const f=its.filter(i=>i.code==='90010');
+  if(f.length===3)com.push('食品安全衛生及營養');else f.forEach(i=>com.push(`食品安全衛生及營養（工作項目${i.no}：${i.name}）`));
+  if(com.length)parts.push('共同科目：'+com.join('、'));
+  return '取材範圍：'+parts.join('、')+(S.dist==='prop'?'（依題庫比例抽題）':'（自訂各工作項目題數）');
+}
+
+/* ---------- setup render ---------- */
+function renderScope(){
+  const al=allocation();
+  const groups=[['烘焙食品丙級　專業科目','077003',ITEMS.filter(i=>i.code==='07700')],['共同科目','9000x',ITEMS.filter(i=>i.code!=='07700')]];
+  $('#scope').innerHTML=groups.map(([name,file,its],gi)=>{
+    const all=S.mock||its.every(i=>S.sel.has(i.id)),some=S.mock||its.some(i=>S.sel.has(i.id));
+    return `<div class="group"><div class="ghead"><input type="checkbox" id="g${gi}" data-g="${gi}" ${all?'checked':''} ${!all&&some?'data-ind="1"':''}><label for="g${gi}">${name}</label><span class="tot">${its.reduce((a,i)=>a+i.n,0)} 題</span></div>`+
+    its.map(it=>{const on=S.mock||S.sel.has(it.id);
+      const main=it.code==='07700'?`<span class="no">${it.no}</span>${esc(it.name)}`:(it.code==='90010'?`${esc(it.subj)}<span class="sub">工作項目${it.no}　${esc(it.name)}</span>`:`${esc(it.subj)}<span class="sub">${it.code}</span>`);
+      const take=S.dist==='custom'&&!S.mock&&on?`<input class="take" type="number" min="0" max="${it.n}" id="c_${it.id}" data-c="${it.id}" value="${al[it.id]||0}" aria-label="${esc(it.name)} 題數">`:`<span class="take">${on?(al[it.id]||0):'—'}</span>`;
+      return `<div class="row ${on?'':'off'}"><input type="checkbox" id="s_${it.id}" data-s="${it.id}" ${on?'checked':''}><label for="s_${it.id}">${main}</label><span class="bank">${it.n} 題</span>${take}</div>`}).join('')+`</div>`}).join('');
+  document.querySelectorAll('[data-ind]').forEach(e=>e.indeterminate=true);
+  if(S.mock)document.querySelectorAll('#scope input').forEach(e=>e.disabled=true);
+  document.querySelectorAll('.quick .chip').forEach(b=>b.disabled=S.mock);
+  $('#mockLock').hidden=!S.mock;$('#mockBox').classList.toggle('on',!!S.mock);$('#mockChk').checked=!!S.mock;
+  {const ma=mockAlloc();$('#mockTable').innerHTML='<table class="mtable"><tr><th>科目</th><th class="n" style="color:var(--muted);font-weight:500">題數</th><th class="n" style="color:var(--muted);font-weight:500">配分</th></tr>'+MOCK.map(g=>{const its=ITEMS.filter(i=>g.codes.includes(i.code));return `<tr><td>${g.label}</td><td class="n">${g.n}</td><td class="n">${g.pts}</td></tr>`+(its.length>1?`<tr class="msub"><td colspan="3">${its.map(i=>`${i.no} ${esc(i.name)} ${ma[i.id]}`).join('・')}</td></tr>`:'')}).join('')+'</table>'}
+  const tot=Object.values(al).reduce((a,b)=>a+b,0);
+  $('#sumN').textContent=tot;
+  const pool=selItems().reduce((a,i)=>a+i.n,0);
+  const w=$('#warn');
+  if(S.mock){w.hidden=true}
+  else if(!S.sel.size){w.hidden=false;w.textContent='請至少勾選一個工作項目。'}
+  else if(S.dist==='prop'&&S.count>pool){w.hidden=false;w.textContent=`選取範圍只有 ${pool} 題，會全部出。`}
+  else w.hidden=true;
+  $('#go').disabled=!tot;
+  $('#count').disabled=S.dist==='custom'||S.mock;
+  if(S.mock)$('#count').value=tot;else if(+$('#count').value!==S.count)$('#count').value=S.count;
+  $('#distProp').disabled=$('#distCustom').disabled=!!S.mock;
+  document.querySelectorAll('#countChips .chip').forEach(b=>{b.disabled=S.dist==='custom'||S.mock;b.setAttribute('aria-pressed',String(S.mock?b.dataset.n==='80':(b.dataset.n==='all'?S.count>=pool&&pool>0:+b.dataset.n===S.count)))});
+  $('#distProp').setAttribute('aria-pressed',S.dist==='prop');$('#distCustom').setAttribute('aria-pressed',S.dist==='custom');
+  $('#distHint').textContent=S.dist==='prop'?'每個工作項目抽的題數依題庫題數比例分配，左側清單可看到分配結果。':'在左側清單每個工作項目後面輸入要抽的題數。';
+  $('#ordItem').setAttribute('aria-pressed',S.order==='item');$('#ordRand').setAttribute('aria-pressed',S.order==='random');
+  $('#ptitle').placeholder=S.mock?`烘焙食品丙級 學科模擬試題（${tot}題）`:`烘焙食品丙級 學科綜合測驗（${tot}題）`;
+  save();
+}
+function renderMode(){
+  const t=S.mode==='teacher';
+  $('#practiceOpts').hidden=t;$('#teacherOpts').hidden=!t;
+  $('#go').textContent=t?'產生考卷':'開始練習';
+}
+function initSetupControls(){
+  $('#mockChk').checked=!!S.mock;$('#mockChk').onchange=e=>{S.mock=e.target.checked;renderScope()};
+  $('#count').value=S.count;$('#instant').checked=S.instant;$('#withAns').checked=S.withAns;$('#ptitle').value=S.title;
+  $('#scope').addEventListener('change',e=>{
+    const t=e.target;
+    if(t.dataset.s){t.checked?S.sel.add(t.dataset.s):S.sel.delete(t.dataset.s);}
+    else if(t.dataset.g!==undefined){const its=ITEMS.filter(i=>(t.dataset.g==='0')===(i.code==='07700'));its.forEach(i=>t.checked?S.sel.add(i.id):S.sel.delete(i.id))}
+    else if(t.dataset.c){S.custom[t.dataset.c]=Math.max(0,Math.min(ITEM[t.dataset.c].n,parseInt(t.value)||0));const f=t.id;renderScope();const el=document.getElementById(f);if(el){el.focus()};return}
+    if(S.dist==='custom'){ITEMS.forEach(i=>{if(S.sel.has(i.id)&&S.custom[i.id]==null)S.custom[i.id]=0})}
+    renderScope();
+  });
+  document.querySelectorAll('.quick .chip').forEach(b=>b.onclick=()=>{
+    const q=b.dataset.q;S.sel=new Set(ITEMS.filter(i=>q==='all'||(q==='pro'&&i.code==='07700')||(q==='com'&&i.code!=='07700')).map(i=>i.id));renderScope()});
+  $('#count').addEventListener('input',e=>{S.count=Math.max(0,parseInt(e.target.value)||0);renderScope()});
+  document.querySelectorAll('#countChips .chip').forEach(b=>b.onclick=()=>{
+    S.count=b.dataset.n==='all'?selItems().reduce((a,i)=>a+i.n,0):+b.dataset.n;$('#count').value=S.count;renderScope()});
+  $('#distProp').onclick=()=>{S.dist='prop';renderScope()};
+  $('#distCustom').onclick=()=>{const al=allocation();S.dist='custom';S.custom={...al};renderScope()};
+  $('#ordItem').onclick=()=>{S.order='item';renderScope()};
+  $('#ordRand').onclick=()=>{S.order='random';renderScope()};
+  $('#instant').onchange=e=>{S.instant=e.target.checked;save()};
+  $('#withAns').onchange=e=>{S.withAns=e.target.checked;save()};
+  $('#ptitle').oninput=e=>{S.title=e.target.value;save()};
+  $('#go').onclick=()=>{const qs=drawQuestions(allocation());if(!qs.length)return;S.mode==='teacher'?startPaper(qs):startQuiz(qs,{mock:!!S.mock})};
+}
+function show(v){
+  if(v!=='quiz'&&Q&&!Q.done){stopTimer()}
+  document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!==v+'View');
+  window.scrollTo(0,0);
+}
+
+/* ---------- quiz ---------- */
+let Q=null,timerId=null;
+function startQuiz(qs,opt){
+  opt=opt||{};
+  const lim=opt.mock?(+(WEB.me&&WEB.me.settings&&WEB.me.settings.secPerQ)||0):0;
+  Q={qs,ans:qs.map(()=>0),flag:qs.map(()=>false),cur:0,t0:Date.now(),instant:opt.mock?false:S.instant,mock:!!opt.mock,limit:lim,qStart:Date.now(),dead:qs.map(()=>false)};
+  $('#confirmBox').innerHTML='';
+  $('#quizMode').innerHTML=Q.mock?`<span class="mtag">學科模擬試題・會記錄成績</span>${lim?`<span class="mtag t">每題限時 ${lim} 秒，時間到自動下一題，不能回上一題</span>`:''}`:'<span class="mtag p">自由練習・不記錄成績</span>';
+  $('#keysTip').innerHTML=Q.limit?'<kbd>1</kbd>–<kbd>4</kbd> 選答　<kbd>→</kbd> 下一題　<kbd>F</kbd> 不確定':'<kbd>1</kbd>–<kbd>4</kbd> 選答　<kbd>←</kbd><kbd>→</kbd> 換題　<kbd>F</kbd> 不確定';
+  show('quiz');renderQ();renderNav();
+  stopTimer();timerId=setInterval(tick,200);tick();
+}
+function stopTimer(){if(timerId)clearInterval(timerId);timerId=null}
+function fmt(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function tick(){
+  if(!Q||Q.done)return;
+  $('#timer').textContent='用時 '+fmt(Date.now()-Q.t0);
+  if(Q.limit){
+    const left=Q.limit-(Date.now()-Q.qStart)/1000;
+    const bar=$('#cd'),num=$('#cdn');
+    if(bar){bar.style.width=Math.max(0,left/Q.limit*100)+'%';bar.classList.toggle('low',left<=10)}
+    if(num)num.textContent=Math.max(0,Math.ceil(left));
+    if(left<=0)timeUp();
+  }
+}
+function timeUp(){
+  const i=Q.cur;Q.dead[i]=true;
+  if(i>=Q.qs.length-1){finish();return}
+  advance(i+1);
+}
+function advance(i){Q.dead[Q.cur]=true;Q.cur=i;Q.qStart=Date.now();renderQ();renderNav();$('#confirmBox').innerHTML=''}
+function optHTML(q,k){return q.oi?`<img src="${imgSrc(q.oi[k-1])}" alt="選項${k}圖">`:esc(q.o[k-1])}
+function renderQ(){
+  const i=Q.cur,q=Q.qs[i],a=Q.ans[i],it=ITEM[q.i];
+  const locked=Q.instant&&a>0;
+  $('#prog').innerHTML=`${i+1}<small> / ${Q.qs.length}</small>`;
+  $('#meter').style.width=(Q.ans.filter(x=>x).length/Q.qs.length*100)+'%';
+  $('#qcard').innerHTML=`${Q.limit?`<div class="cdrow"><div class="cdbar"><i id="cd"></i></div><span class="cdn"><b id="cdn">${Q.limit}</b> 秒</span></div>`:''}<span class="tag">${esc(itemLabel(it))}${Q.mock?'':'　#'+q.n}</span>
+  <div class="stem">${esc(q.s)}</div>${q.si?`<img class="stemimg" src="${imgSrc(q.si)}" alt="題目附圖">`:''}
+  <div class="opts">${[1,2,3,4].map(k=>{let c='';if(locked){if(k===q.a)c='right';else if(k===a)c='wrong'}else if(k===a)c='sel';
+    return `<button class="opt ${c}" data-k="${k}" ${locked?'disabled':''}><span class="k">${k}</span><span>${optHTML(q,k)}</span></button>`}).join('')}</div>
+  ${locked?`<div style="margin-top:12px;font-weight:700;color:var(${a===q.a?'--ok':'--bad'})">${a===q.a?'答對了':'答錯了，正確答案是 '+CIRC[q.a]}</div>`:''}
+  <div class="qfoot">
+    <button class="flag" id="flagBtn" aria-pressed="${Q.flag[i]}"><span class="box">${Q.flag[i]?'✓':''}</span>不確定</button>
+    <div class="navbtns">${Q.limit?'':`<button class="btn" id="prev" ${i===0?'disabled':''}>上一題</button>`}<button class="btn primary" id="next">${i===Q.qs.length-1?(Q.limit?'交卷':'到交卷'):'下一題'}</button></div>
+  </div>`;
+  $('#qcard').querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.k));
+  $('#flagBtn').onclick=toggleFlag;
+  if($('#prev'))$('#prev').onclick=()=>go(Q.cur-1);
+  $('#next').onclick=()=>{if(Q.cur===Q.qs.length-1){if(Q.limit)$('#submit').click();else $('#submit').focus()}else go(Q.cur+1)};
+  if(Q.limit)tick();
+}
+function choose(k){
+  const i=Q.cur;if(Q.instant&&Q.ans[i])return;if(Q.dead[i])return;
+  Q.ans[i]=Q.ans[i]===k&&!Q.instant?0:k;
+  renderQ();renderNav();
+  if(!Q.limit&&!Q.instant&&Q.ans[i]&&i<Q.qs.length-1)setTimeout(()=>{if(Q&&Q.cur===i)go(i+1)},220);
+}
+function toggleFlag(){Q.flag[Q.cur]=!Q.flag[Q.cur];renderQ();renderNav()}
+function go(i){
+  if(!Q||i<0||i>=Q.qs.length)return;
+  if(Q.limit){if(i===Q.cur+1)advance(i);return}
+  Q.cur=i;renderQ();renderNav();$('#confirmBox').innerHTML='';
+}
+function renderNav(){
+  $('#navgrid').innerHTML=Q.qs.map((q,i)=>{let c='';const a=Q.ans[i];
+    if(a){c=Q.instant?(a===q.a?'ok':'ng'):'done'}else if(Q.limit&&Q.dead[i])c='miss';
+    return `<button class="cell ${c} ${Q.flag[i]?'fl':''} ${i===Q.cur?'cur':''}" data-i="${i}" aria-label="第${i+1}題" ${Q.limit?'tabindex="-1"':''}>${i+1}</button>`}).join('');
+  if(!Q.limit)$('#navgrid').querySelectorAll('.cell').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+  const cur=$('#navgrid .cur');if(cur)cur.scrollIntoView({block:'nearest'});
+}
+$('#submit').onclick=()=>{
+  const un=Q.ans.filter(a=>!a).length,fl=Q.flag.filter(Boolean).length;
+  const rest=Q.limit?Q.qs.length-Q.cur-1:0;
+  if(!un){finish();return}
+  $('#confirmBox').innerHTML=`<div class="confirm"><p>還有 <b>${un}</b> 題沒作答${fl?`、<b>${fl}</b> 題標記不確定`:''}${rest?`（後面還有 ${rest} 題沒看）`:''}，確定要交卷嗎？沒作答的算錯。</p><div class="navbtns"><button class="btn primary" id="cfYes">確定交卷</button><button class="btn" id="cfNo">繼續作答</button></div></div>`;
+  $('#cfYes').onclick=finish;
+  $('#cfNo').onclick=()=>{$('#confirmBox').innerHTML='';if(!Q.limit){const j=Q.ans.findIndex(a=>!a);if(j>=0)go(j)}};
+};
+$('#quit').onclick=()=>{
+  if(Q&&Q.mock&&!Q.done){$('#confirmBox').innerHTML=`<div class="confirm"><p>放棄的話這一回不會記錄成績。確定放棄嗎？</p><div class="navbtns"><button class="btn primary" id="qYes">放棄</button><button class="btn" id="qNo">繼續作答</button></div></div>`;
+    $('#qYes').onclick=()=>{stopTimer();Q=null;WEB.home()};$('#qNo').onclick=()=>$('#confirmBox').innerHTML='';return}
+  stopTimer();Q=null;WEB.home();
+};
+document.addEventListener('keydown',e=>{
+  if($('#quizView').hidden||!Q||Q.done||e.target.matches('input,textarea'))return;
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(['1','2','3','4'].includes(e.key)){choose(+e.key);e.preventDefault()}
+  else if(e.key==='ArrowRight'){go(Q.cur+1)}
+  else if(e.key==='ArrowLeft'){go(Q.cur-1)}
+  else if(e.key==='f'||e.key==='F'){toggleFlag()}
+});
+
+/* ---------- result ---------- */
+let R=null;
+function finish(){
+  stopTimer();
+  const rows=Q.qs.map((q,i)=>({q,a:Q.ans[i],f:Q.flag[i],no:i+1,ok:Q.ans[i]===q.a}));
+  R={rows,ms:Date.now()-Q.t0,tab:'wrong',mock:Q.mock};
+  Q.done=true;
+  renderResult();show('result');
+  if(R.mock&&WEB.me)submitMock();
+}
+function renderResult(){
+  const rows=R.rows,n=rows.length,ok=rows.filter(r=>r.ok).length,un=rows.filter(r=>!r.a).length;
+  const wrong=rows.filter(r=>!r.ok),flag=rows.filter(r=>r.f);
+  const score=Math.round(ok/n*1000)/10;
+  const per={};rows.forEach(r=>{const p=per[r.q.i]||(per[r.q.i]={n:0,ok:0});p.n++;if(r.ok)p.ok++});
+  const list=R.tab==='wrong'?wrong:R.tab==='flag'?flag:rows;
+  $('#resultView').innerHTML=`
+  <div class="panel">${saveNote()}
+    <div class="score">
+      <div><div class="dial">${score}<small>分</small></div><span class="pass ${score>=60?'y':'n'}">${score>=60?'達 60 分及格標準':'未達 60 分及格標準'}</span></div>
+      <div class="stats">
+        <div class="stat s-ok"><b>${ok}</b><span>答對 / ${n} 題</span></div>
+        <div class="stat s-bad"><b>${n-ok}</b><span>答錯（含未答 ${un}）</span></div>
+        <div class="stat s-fl"><b>${flag.length}</b><span>標記不確定</span></div>
+        <div class="stat"><b>${fmt(R.ms)}</b><span>作答時間</span></div>
+      </div>
+    </div>
+    <div class="breakdown">${ITEMS.filter(it=>per[it.id]).map(it=>{const p=per[it.id];return `<div class="bk"><span>${esc(itemLabel(it))}</span><div class="bar"><i style="width:${p.ok/p.n*100}%"></i></div><span class="v">${p.ok} / ${p.n}</span></div>`}).join('')}</div>
+    <div class="actions">
+      ${R.view&&WEB.me&&WEB.me.role==='teacher'?'':`<button class="btn primary" id="rWrong" ${wrong.length||flag.length?'':'disabled'}>重練錯題＋不確定題（${new Set([...wrong,...flag]).size}）</button>
+      <button class="btn" id="rAgain">${R.mock?'再刷一回學科模擬試題':'同範圍重新抽題'}</button>`}
+      <button class="btn" id="rSetup">${R.view?'返回':(WEB.me&&WEB.back==='home'?'回我的任務':'回到設定')}</button>
+    </div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="wrong" aria-selected="${R.tab==='wrong'}">錯誤題目<span class="n">${wrong.length}</span></button>
+    <button role="tab" data-t="flag" aria-selected="${R.tab==='flag'}">不確定題目<span class="n">${flag.length}</span></button>
+    <button role="tab" data-t="all" aria-selected="${R.tab==='all'}">全部題目<span class="n">${n}</span></button>
+  </div>
+  <div>${list.length?list.map(reviewHTML).join(''):`<div class="empty">${R.tab==='wrong'?'全部答對，沒有錯題。':'這次沒有標記不確定的題目。'}</div>`}</div>`;
+  $('#resultView').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{R.tab=b.dataset.t;renderResult()});
+  if($('#rWrong'))$('#rWrong').onclick=()=>{const set=new Set([...wrong,...flag]);startQuiz(rows.filter(r=>set.has(r)).map(r=>r.q))};
+  if($('#rAgain'))$('#rAgain').onclick=()=>startQuiz(drawQuestions(R.mock?mockAlloc():allocation()),{mock:R.mock});
+  $('#rSetup').onclick=()=>{if(R.view&&R.view.backTo==='tres'){show('tres');return}if(R.view&&R.view.backTo==='home'){renderHome();show('home');return}WEB.home()};
+  if($('#resave'))$('#resave').onclick=submitMock;
+}
+function reviewHTML(r){
+  const q=r.q,it=ITEM[q.i];
+  const st=!r.a?'<span class="badge na">未作答</span>':r.ok?'<span class="badge ok">答對</span>':'<span class="badge ng">答錯</span>';
+  return `<div class="rv"><div class="hd"><span class="qn">${r.no}.</span>${st}${r.f?'<span class="badge fl">不確定</span>':''}<span>${esc(itemLabel(it))}　題庫第 ${q.n} 題</span></div>
+  <div class="stem">${esc(q.s)}</div>${q.si?`<img class="stemimg" src="${imgSrc(q.si)}" alt="題目附圖">`:''}
+  <ol>${[1,2,3,4].map(k=>{const c=k===q.a?'right':(k===r.a?'wrong':'');const who=k===q.a&&k===r.a?'你的答案・正確答案':k===q.a?'正確答案':k===r.a?'你的答案':'';
+    return `<li class="${c}"><span class="cn">${CIRC[k]}</span><span>${optHTML(q,k)}</span>${who?`<span class="who">${who}</span>`:''}</li>`}).join('')}</ol></div>`;
+}
+
+/* ---------- teacher paper ---------- */
+let P=null;
+const NAMELINE='班級：＿＿＿＿＿＿　座號：＿＿＿＿　姓名：＿＿＿＿＿＿＿＿';
+function paperTitle(){return (S.title||'').trim()||(P.mock?`烘焙食品丙級 學科模擬試題（${P.qs.length}題）`:`烘焙食品丙級 學科綜合測驗（${P.qs.length}題）`)}
+function startPaper(qs){P={qs,scope:scopeText(),al:allocation(),mock:!!S.mock};renderPaper();show('paper')}
+
+/* B4 landscape, 0.5in margins, 2 columns → 4 column-slots on 2 pages. Units: pt */
+const PAGE={colH:656.6,headW:467,maxPages:2};
+const ansPt=fs=>Math.max(fs+4,14);
+const numTw=(fs,ans)=>ans?Math.round((fs*3+ansPt(fs)+5)*20):Math.round(fs*75),textTw=(fs,ans)=>9348-numTw(fs,ans),textW=(fs,ans)=>(textTw(fs,ans)-40)/20;
+const FS_STEPS=[12,11.5,11,10.5,10,9.5,9,8.5,8];
+function emw(s){let w=0;for(const ch of s){const c=ch.codePointAt(0);w+=c<0x2000?0.5:1}return w}
+function nLines(s,fs,width){return Math.max(1,Math.ceil(emw(s)*fs/(width*0.97)))}
+function optText(q){return [1,2,3,4].map(k=>CIRC[k]+q.o[k-1]).join('　')}
+function imgPt(q,kind,fs){const k=fs/12;if(kind==='si')return (q.si.h>150?86:54)*k;return (q.i==='07700-03'?30:42)*k}
+const TCOLS=10,tFs=fs=>Math.max(fs+1,10);
+function layoutFor(fs,ans,noTable){
+  const lh=fs*1.32,tw=textW(fs,ans);
+  const head=(fs+2)*1.25+4 + nLines(P.scope,8,PAGE.headW)*10+2 + lh+8;
+  const hs=P.qs.map(q=>Math.max(1+nLines(q.s,fs,tw)*lh+(q.si?imgPt(q,'si',fs)+2:0)+(q.oi?imgPt(q,'oi',fs)+4:nLines(optText(q)+'　',fs,tw)*lh)+3,ans?ansPt(fs)*1.2+4:0));
+  if(ans&&S.withAns&&!noTable){const tl=tFs(fs)*1.25;hs.push((fs+2)*1.25+8);for(let i=0;i<Math.ceil(P.qs.length/TCOLS);i++)hs.push(tl*1.15+4)}
+  let col=0,used=head;const cap=PAGE.colH*0.97;
+  for(const h of hs){if(used+h>cap){col++;used=0}used+=h}
+  return {fs,noTable:!!noTable,cols:col+1,pages:Math.ceil((col+1)/2),tot:(head+hs.reduce((a,b)=>a+b,0))/PAGE.colH};
+}
+function fitLayout(ans){
+  if(window.__fs)return layoutFor(window.__fs,ans);
+  for(const fs of FS_STEPS){const L=layoutFor(fs,ans);if(L.pages<=PAGE.maxPages)return L}
+  if(ans&&S.withAns){for(const fs of FS_STEPS){const L=layoutFor(fs,ans,true);if(L.pages<=PAGE.maxPages){L.noTable=true;return L}}}
+  const L=layoutFor(8,ans,ans&&S.withAns);L.noTable=ans&&S.withAns;L.over=true;return L}
+
+function renderPaper(flashIx){
+  const showA=$('#showAns').checked;
+  const L=fitLayout(showA),Ls=fitLayout(false),La=fitLayout(true);P.L=L;
+  const opt=(q,k)=>q.oi?`<img src="${imgSrc(q.oi[k-1])}" alt="">`:esc(q.o[k-1]);
+  const qh=P.qs.map((q,i)=>`<div class="pq ${flashIx===i?'flash':''}" data-i="${i}"><div><b>${i+1}.</b>(${showA?`<span class="ans">${CIRC[q.a]}</span>`:'　'})</div><div>${esc(q.s)}${q.si?`<img class="si" src="${imgSrc(q.si)}" alt="">`:''}<span class="po">${[1,2,3,4].map(k=>`<span class="cn">${CIRC[k]}</span>`+opt(q,k)).join('　')}</span></div><button class="swap" data-sw="${i}">換一題</button></div>`).join('');
+  let at='';
+  if(showA&&S.withAns&&!La.noTable){
+    let rows='';for(let i=0;i<P.qs.length;i+=TCOLS)rows+='<tr>'+P.qs.slice(i,i+TCOLS).map((q,j)=>`<td>${i+j+1}. ${CIRC[q.a]}</td>`).join('')+'</tr>';
+    at=`<div class="ahead">解答</div><table class="atable">${rows}</table>`;
+  }
+  $('#paper').style.setProperty('--pfs',(L.fs*1.3)+'px');
+  $('#paper').innerHTML=`<div class="cols"><p class="pt">${esc(paperTitle())}</p><p class="ps">${esc(P.scope)}</p><p class="pn">${NAMELINE}</p>${qh}${at}</div>`;
+  $('#paper').querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>swapQ(+b.dataset.sw));
+  const fit=$('#fitInfo');
+  const d=(x,n)=>(x.over?`${n}縮到 8 pt 仍需約 ${x.pages} 頁`:`${n}約 ${x.pages} 頁、字級 ${x.fs} pt`)+(x.noTable&&!x.over?'（解答表放不下已省略，答案仍在括號內）':'');
+  fit.className=(Ls.over||La.over)?'fit bad':'fit';
+  fit.textContent=`B4 橫式雙欄，最多兩頁（自動縮放）｜${d(Ls,'考卷')}｜${d(La,'顯示答案版')}`+((Ls.over||La.over)?'。超過兩頁，請減少題數'+(La.over&&!Ls.over&&S.withAns?'或取消「附解答表」':'')+'。':'');
+}
+function swapQ(i){
+  const q=P.qs[i],used=new Set(P.qs.map(x=>x.ix));
+  const cand=BY[q.i].filter(x=>!used.has(x.ix));
+  if(!cand.length){$('#pmsg').textContent=`「${ITEM[q.i].name}」的題目已經全部用上，沒有可以換的題目。`;return}
+  P.qs[i]=cand[Math.floor(Math.random()*cand.length)];
+  $('#pmsg').textContent=`第 ${i+1} 題已換成題庫第 ${P.qs[i].n} 題。`;
+  renderPaper(i);
+}
+$('#showAns').onchange=()=>renderPaper();
+$('#reroll').onclick=()=>{P.qs=drawQuestions(P.al);renderPaper();$('#pmsg').textContent='已重新抽出一份考卷。'};
+$('#backSetup').onclick=()=>show('setup');
+$('#withAns').addEventListener('change',()=>{if(P&&!$('#paperView').hidden)renderPaper()});
+
+/* print only where the page is not inside the artifact viewer */
+const inViewer=!!(window.claude&&window.claude.use);
+if(!inViewer){$('#printBtn').hidden=false;$('#printBtn').onclick=()=>window.print()}
+let DL=null;
+if(inViewer){try{window.claude.use('downloads').then(x=>{DL=x}).catch(()=>{})}catch(e){}}
+
+/* ---------- docx ---------- */
+function x(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function r(t,o={}){return `<w:r><w:rPr>${o.cj?'<w:rFonts w:ascii="標楷體" w:hAnsi="標楷體" w:eastAsia="標楷體" w:cs="標楷體" w:hint="eastAsia"/>':''}${o.b?'<w:b/><w:bCs/>':''}${o.red?'<w:color w:val="C00000"/>':''}${o.sz?`<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>`:''}</w:rPr><w:t xml:space="preserve">${x(t)}</w:t></w:r>`}
+function para(runs,{jc,after,exact}={}){return `<w:p><w:pPr><w:spacing w:before="0" w:after="${after||0}"${exact?` w:line="${Math.round(exact*20)}" w:lineRule="exact"`:''}/>${jc?`<w:jc w:val="${jc}"/>`:''}</w:pPr>${runs}</w:p>`}
+/* minimal ZIP writer (stored, no compression) */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function b64u8(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function makeZip(files){
+  const enc=new TextEncoder();const parts=[];const cen=[];let off=0;
+  for(const f of files){
+    const name=enc.encode(f.name),data=typeof f.data==='string'?enc.encode(f.data):f.data,crc=crc32(data);
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);
+    h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer),name,data);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,0,true);c.setUint16(14,0x21,true);
+    c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);c.setUint32(42,off,true);
+    cen.push(new Uint8Array(c.buffer),name);
+    off+=30+name.length+data.length;
+  }
+  const csize=cen.reduce((a,u)=>a+u.length,0);
+  const e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,csize,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+
+async function buildDocx(withAnswers){
+  const L=fitLayout(withAnswers),fs=L.fs,sz=Math.round(fs*2),lh=fs*1.32,A=!!withAnswers,asz=Math.round(ansPt(fs)*2),csz=Math.round(fs*1.25*2);
+  const cn=k=>r(CIRC[k],{sz:csz,cj:1});
+  const media=[];let pid=1;
+  const pic=(m,hPt)=>{const id=pid++;const rid='rIdImg'+id;const ext=m.t==='png'?'png':'jpeg';media.push({rid,name:`image${id}.${ext}`,d:m.d});
+    const cy=Math.round(hPt*12700),cx=Math.round(cy*m.w/m.h);
+    return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${id}" name="Picture ${id}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${id}" name="image${id}.${ext}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`};
+  const nob='<w:tcBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/></w:tcBorders>';
+  const rows=P.qs.map((q,i)=>{
+    const mark=withAnswers?r('(')+r(CIRC[q.a],{sz:asz,b:1,red:1,cj:1})+r(')'):r('(　)');
+    const c1=`<w:tc><w:tcPr><w:tcW w:w="${numTw(fs,A)}" w:type="dxa"/>${nob}<w:tcMar><w:top w:w="20" w:type="dxa"/><w:left w:w="0" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="40" w:type="dxa"/></w:tcMar></w:tcPr>${para(r(`${i+1}.`,{b:1})+mark,{exact:A?ansPt(fs)*1.2:lh})}</w:tc>`;
+    let body=para(r(q.s),{exact:lh});
+    if(q.si)body+=para(pic(q.si,imgPt(q,'si',fs)),{after:40});
+    body+=q.oi?para([1,2,3,4].map(k=>cn(k)+pic(q.oi[k-1],imgPt(q,'oi',fs))+(k<4?r('　'):'')).join(''),{after:40})
+              :para([1,2,3,4].map(k=>cn(k)+r(q.o[k-1]+(k<4?'　':''))).join(''),{exact:lh});
+    const c2=`<w:tc><w:tcPr><w:tcW w:w="${textTw(fs,A)}" w:type="dxa"/>${nob}<w:tcMar><w:top w:w="20" w:type="dxa"/><w:left w:w="40" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tcMar></w:tcPr>${body}</w:tc>`;
+    return `<w:tr><w:trPr><w:cantSplit/></w:trPr>${c1}${c2}</w:tr>`}).join('');
+  const qtable=`<w:tbl><w:tblPr><w:tblW w:w="9348" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar><w:tblLook w:val="0000"/></w:tblPr><w:tblGrid><w:gridCol w:w="${numTw(fs,A)}"/><w:gridCol w:w="${textTw(fs,A)}"/></w:tblGrid>${rows}</w:tbl>`;
+  const pg='<w:pgSz w:w="20636" w:h="14573" w:orient="landscape"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="400" w:footer="400" w:gutter="0"/>';
+  const title=paperTitle()+(withAnswers?'　解答卷':'');
+  const head=para(r(title,{b:1,sz:sz+4}),{jc:'center',after:80,exact:(fs+2)*1.25})+para(r(P.scope,{sz:16}),{jc:'center',after:40,exact:10})+para(r(NAMELINE,{sz}),{jc:'center',after:160,exact:lh});
+  let bodyXml=head+qtable;
+  if(A&&S.withAns&&!L.noTable){
+    const tsz=Math.round(tFs(fs)*2),tl=tFs(fs)*1.25,cw=Math.floor(9300/TCOLS);
+    bodyXml+=para(r('解答',{b:1,sz:sz+4}),{jc:'center',after:80,exact:(fs+2)*1.25+4});
+    const cm='<w:tcMar><w:top w:w="40" w:type="dxa"/><w:left w:w="40" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="40" w:type="dxa"/></w:tcMar>';
+    let tr='';for(let i=0;i<P.qs.length;i+=TCOLS){let tcs='';for(let j=i;j<i+TCOLS;j++){const has=j<P.qs.length;tcs+=`<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/>${cm}</w:tcPr>${para(has?r(`${j+1}. `,{sz:tsz,b:1})+r(CIRC[P.qs[j].a],{sz:Math.round(tsz*1.25),b:1,cj:1}):'',{jc:'center',exact:tl*1.15})}</w:tc>`}tr+=`<w:tr><w:trPr><w:cantSplit/></w:trPr>${tcs}</w:tr>`}
+    const b='w:val="single" w:sz="4" w:space="0" w:color="auto"';
+    bodyXml+=`<w:tbl><w:tblPr><w:tblW w:w="${cw*TCOLS}" w:type="dxa"/><w:tblBorders><w:top ${b}/><w:left ${b}/><w:bottom ${b}/><w:right ${b}/><w:insideH ${b}/><w:insideV ${b}/></w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar><w:tblLook w:val="0000"/></w:tblPr><w:tblGrid>${`<w:gridCol w:w="${cw}"/>`.repeat(TCOLS)}</w:tblGrid>${tr}</w:tbl>`;
+  }
+  bodyXml+=`${para('',{exact:1})}<w:sectPr>${pg}<w:cols w:num="2" w:space="500"/><w:docGrid w:linePitch="360"/></w:sectPr>`;
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${bodyXml}</w:body></w:document>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="標楷體" w:cs="Times New Roman"/><w:kern w:val="2"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/><w:lang w:val="en-US" w:eastAsia="zh-TW" w:bidi="ar-SA"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style><w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style></w:styles>`;
+  const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>${media.map(m=>`<Relationship Id="${m.rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${m.name}"/>`).join('')}</Relationships>`;
+  const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`;
+  const root=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+  return makeZip([{name:'[Content_Types].xml',data:ct},{name:'_rels/.rels',data:root},{name:'word/document.xml',data:doc},{name:'word/styles.xml',data:styles},{name:'word/_rels/document.xml.rels',data:rels},...media.map(m=>({name:'word/media/'+m.name,data:b64u8(m.d)}))]);
+}
+window.__buildDocx=buildDocx;window.__lay=layoutFor;window.__P=()=>P;
+async function exportDocx(withAnswers,btn){
+  btn.disabled=true;$('#pmsg').textContent='正在產生 Word 檔…';
+  try{
+    const blob=await buildDocx(withAnswers);
+    const name=paperTitle().replace(/[\\/:*?"<>|]/g,'')+(withAnswers?'（含答案）':'')+'.docx';
+    if(DL){await DL.save({filename:name,data:blob});$('#pmsg').textContent=`已下載「${name}」。`}
+    else if(inViewer){$('#pmsg').textContent='這個檢視畫面不能下載檔案，請在 claude.ai 開啟這個頁面再試一次。'}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);$('#pmsg').textContent=`已下載「${name}」。`}
+  }catch(e){
+    const c=e&&e.code;
+    $('#pmsg').textContent=c==='declined'?'已取消下載。':c==='rate_limited'?'已有一個下載確認視窗開著，請先處理它。':'下載沒有完成，請再試一次。';
+  }finally{btn.disabled=false}
+}
+$('#dlDocx').onclick=e=>exportDocx(false,e.currentTarget);
+$('#dlDocxAns').onclick=e=>exportDocx(true,e.currentTarget);
+
+/* =====================================================================
+   網頁版：Google 登入、任務、成績（後端 Apps Script）
+   ===================================================================== */
+const CFG=window.BAKE_CFG||{};
+const WEB={me:null,sess:'',view:'',back:'setup',pending:null,cache:{}};
+window.__WEB=WEB;
+const qid=q=>q.i+'#'+q.n;
+const QBY={};BANK.forEach(q=>QBY[qid(q)]=q);
+const SK='bake_sess';
+try{WEB.sess=localStorage.getItem(SK)||''}catch(e){}
+function setSess(s){WEB.sess=s||'';try{s?localStorage.setItem(SK,s):localStorage.removeItem(SK)}catch(e){}}
+let DEV='';try{DEV=localStorage.getItem('bake_dev')||'';if(!DEV){DEV=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('bake_dev',DEV)}}catch(e){DEV='x'+Date.now()}
+const pad2=n=>String(n).padStart(2,'0');
+const fdt=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`};
+const fdate=s=>{if(!s)return '';const [y,m,d]=s.split('-');return `${+y-1911}/${+m}/${+d}`};
+const fsec=s=>{s=Math.round(+s||0);return `${Math.floor(s/60)}:${pad2(s%60)}`};
+
+async function api(fn,args){
+  if(CFG.mock)return CFG.mock(fn,args||{},WEB.sess);
+  let j;
+  try{const r=await fetch(CFG.backend,{method:'POST',body:JSON.stringify({fn,args:args||{},sess:WEB.sess})});j=await r.json()}
+  catch(e){throw new Error('連不上伺服器，請檢查網路後再試一次。')}
+  if(!j.ok){const e=new Error(j.error||'發生錯誤');e.code=j.code;if(j.code==='AUTH'){setSess('');e.auth=true}throw e}
+  return j.data;
+}
+async function apiR(fn,args){
+  try{return await api(fn,args)}
+  catch(e){if(!e.auth)throw e;await relogin(e.message);return api(fn,args)}
+}
+
+/* ---------- Google 登入 ---------- */
+const waitGis=()=>new Promise(res=>{let n=0;(function w(){if(window.google&&google.accounts&&google.accounts.id)return res(true);if(++n>100)return res(false);setTimeout(w,100)})()});
+let gisCb=null;
+async function drawGbtn(el,cb){
+  gisCb=cb;
+  if(CFG.mock){el.innerHTML='<button class="btn primary" id="fakeLogin">（測試）登入</button>';$('#fakeLogin').onclick=()=>cb('fake');return}
+  if(!await waitGis()){el.innerHTML='<p class="warn">Google 登入元件載入失敗，請檢查網路後重新整理。</p>';return}
+  google.accounts.id.initialize({client_id:CFG.clientId,callback:r=>gisCb&&gisCb(r.credential),auto_select:false,use_fedcm_for_prompt:true});
+  el.innerHTML='';google.accounts.id.renderButton(el,{theme:'outline',size:'large',text:'signin_with',shape:'pill',locale:'zh-TW',width:280});
+}
+async function doLogin(cred,msgEl){
+  msgEl.className='lmsg';msgEl.textContent='登入中…';
+  try{const d=await api('login',{idToken:cred});setSess(d.sess);WEB.me=d.me;msgEl.textContent='';return true}
+  catch(e){msgEl.className='lmsg bad';msgEl.textContent=e.message;return false}
+}
+function loginScreen(msg){
+  hideNav();show('login');
+  $('#loginMsg').className='lmsg'+(msg?' bad':'');$('#loginMsg').textContent=msg||'';
+  drawGbtn($('#gbtn'),async cred=>{if(await doLogin(cred,$('#loginMsg')))enter()});
+}
+function relogin(msg){
+  return new Promise(res=>{
+    const ov=$('#relogin');ov.hidden=false;$('#reMsg').className='lmsg bad';$('#reMsg').textContent=(msg||'登入已過期')+'，請重新登入，剛才的作答會自動送出。';
+    drawGbtn($('#regbtn'),async cred=>{if(await doLogin(cred,$('#reMsg'))){ov.hidden=true;res()}});
+  });
+}
+$('#logoutBtn').onclick=async()=>{try{await api('logout')}catch(e){}setSess('');WEB.me=null;try{google.accounts.id.disableAutoSelect()}catch(e){}loginScreen('')};
+
+/* ---------- 導覽 ---------- */
+const NAV={
+  student:[['home','我的任務'],['practice','自由練習']],
+  teacher:[['tres','任務成績'],['ttask','任務設定'],['paper','出考卷'],['practice','練習'],['tstu','學生名單'],['ttch','老師帳號']]
+};
+function hideNav(){$('#nav').hidden=true;$('#whoBox').hidden=true}
+function renderNavBar(){
+  const me=WEB.me;$('#nav').hidden=false;$('#whoBox').hidden=false;
+  $('#who').textContent=me.role==='teacher'?`${me.name} 老師`:`${me.cls} ${me.seat} 號　${me.name}`;
+  $('#nav').innerHTML=NAV[me.role].map(([k,l])=>`<button data-nav="${k}" aria-pressed="${WEB.view===k}">${l}</button>`).join('');
+  $('#nav').querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>nav(b.dataset.nav));
+}
+function nav(k){
+  if(Q&&!Q.done&&!$('#quizView').hidden){askLeave(k);return}
+  WEB.view=k;renderNavBar();
+  if(k==='practice'){S.mode='practice';renderMode();renderScope();WEB.back='setup';show('setup')}
+  else if(k==='paper'){S.mode='teacher';renderMode();renderScope();WEB.back='setup';show('setup')}
+  else if(k==='home'){WEB.back='home';renderHome();show('home')}
+  else if(k==='tres'){loadResults()}
+  else if(k==='ttask'){loadTasks()}
+  else if(k==='tstu'){loadStudents()}
+  else if(k==='ttch'){loadTeachers()}
+}
+function askLeave(k){
+  $('#confirmBox').innerHTML=`<div class="confirm"><p>正在作答中，離開這一回就不會記錄。確定離開嗎？</p><div class="navbtns"><button class="btn primary" id="lvYes">離開</button><button class="btn" id="lvNo">繼續作答</button></div></div>`;
+  $('#lvNo').onclick=()=>$('#confirmBox').innerHTML='';$('#lvYes').onclick=()=>{stopTimer();Q=null;$('#confirmBox').innerHTML='';nav(k)};
+}
+WEB.home=()=>{if(!WEB.me){show('setup');return}if(WEB.back==='home'){renderHome();show('home')}else show('setup')};
+function enter(){
+  const me=WEB.me;
+  if(me.role==='teacher'){WEB.view='tres';renderNavBar();loadResults()}
+  else{WEB.view='home';WEB.back='home';renderNavBar();renderHome();show('home')}
+}
+function busy(el,msg){el.innerHTML=`<div class="loading">${msg||'讀取中…'}</div>`}
+function errBox(el,e,retry){el.innerHTML=`<div class="errbox">${esc(e.message)} <button class="btn" id="retryBtn">再試一次</button></div>`;$('#retryBtn').onclick=retry}
+
+/* ---------- 學生首頁 ---------- */
+function dots(p,t){let h='';for(let i=0;i<t.times;i++)h+=`<span class="dot ${i<p.reached?'ok':''}">${i<p.reached?'✓':i+1}</span>`;return h}
+function taskCard(t){
+  const p=t.progress;
+  const cls=p.done?'done':p.expired?'late':'';
+  const msg=p.done?`${fdt(p.doneAt)} 完成，還是可以繼續練習`:p.expired?'已超過截止日，任務沒有完成':(p.reached?`已達成 ${p.reached} / ${t.times} 次，再 ${t.times-p.reached} 次就完成！`:`還沒有達到 ${t.pass} 分的紀錄，加油！`);
+  return `<div class="tcard ${cls}"><div class="tt">${p.done?'✓ 任務完成：':'任務：'}${esc(t.name)}</div>
+  <div class="hint">${t.mode==='consec'?'連續':'任意'} ${t.times} 次達 ${t.pass} 分・只算 80 題學科模擬試題${t.end?'・截止 '+fdate(t.end):''}${t.start?'・'+fdate(t.start)+' 起算':''}</div>
+  <div class="dots">${dots(p,t)}<b class="tmsg">${msg}</b></div></div>`;
+}
+function renderHome(){
+  const me=WEB.me,sec=+me.settings.secPerQ||0;
+  const tasks=me.tasks||[];
+  $('#homeView').innerHTML=`
+  <div class="tgrid">${tasks.length?tasks.map(taskCard).join(''):'<div class="tcard"><div class="tt">目前沒有指定給你的任務</div><div class="hint">還是可以刷學科模擬試題練習。</div></div>'}</div>
+  <div class="panel startbox"><div><h2>學科模擬試題（80 題）</h2><div class="hint">比照正式考試比例：烘焙食品本職類 48 題、食品安全衛生及營養 16 題、四科共同科目各 4 題。${sec?`<b>每題限時 ${sec} 秒</b>，時間到自動跳下一題，不能回上一題。`:''}交卷後成績會記錄給老師。</div></div>
+  <button class="btn primary big2" id="startMock">開始一回學科模擬試題</button></div>
+  <div class="panel"><h2>我的模擬試題紀錄</h2>
+  ${me.attempts.length?`<div class="tw"><table class="dt"><tr><th>第幾次</th><th>日期時間</th><th>分數</th><th>答對</th><th>作答時間</th>${tasks.length?'<th>任務</th>':''}<th></th></tr>
+  ${me.attempts.map((a,i)=>{const pass=tasks.length?a.score>=tasks[0].pass:a.score>=60;return `<tr><td>${me.attempts.length-i}</td><td>${fdt(a.t)}</td><td class="${pass?'s-ok':'s-bad'}">${a.score}</td><td>${a.ok} / ${a.n}</td><td>${fsec(a.sec)}</td>${tasks.length?`<td><span class="pill ${a.score>=tasks[0].pass?'ok':'no'}">${a.score>=tasks[0].pass?'達標':'未達 '+tasks[0].pass}</span></td>`:''}<td><button class="btn sm" data-att="${a.id}">看錯題</button></td></tr>`}).join('')}</table></div>`:'<div class="empty">還沒有作答紀錄。</div>'}
+  </div>
+  <div class="actions"><button class="btn" id="goPractice">自由練習（自己選範圍、題數，不記錄成績）</button></div>`;
+  $('#startMock').onclick=()=>{WEB.back='home';startQuiz(drawQuestions(mockAlloc()),{mock:true})};
+  $('#goPractice').onclick=()=>nav('practice');
+  $('#homeView').querySelectorAll('[data-att]').forEach(b=>b.onclick=()=>openAttempt(b.dataset.att,'home'));
+}
+async function openAttempt(id,backTo){
+  const btn=document.querySelector(`[data-att="${id}"]`);if(btn){btn.disabled=true;btn.textContent='讀取中…'}
+  try{
+    const d=await apiR('attempt',{id});
+    const fl=new Set(d.flags);
+    const rows=d.qids.map((k,i)=>{const q=QBY[k];const a=+d.ans[i]||0;return q?{q,a,f:fl.has(i),no:i+1,ok:a===q.a}:null}).filter(Boolean);
+    R={rows,ms:d.sec*1000,tab:'wrong',mock:true,view:{name:d.name,cls:d.cls,seat:d.seat,t:d.t,backTo},saved:{state:'ok',score:d.score}};
+    renderResult();show('result');
+  }catch(e){if(btn){btn.disabled=false;btn.textContent='看錯題'}alert2(e.message)}
+}
+function alert2(m){const b=$('#toast');b.textContent=m;b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>b.hidden=true,4000)}
+
+/* ---------- 交卷 ---------- */
+async function submitMock(){
+  const qs=R.rows.map(r=>r.q);
+  const payload={qids:qs.map(qid),ans:R.rows.map(r=>r.a||0).join(''),flags:R.rows.map((r,i)=>r.f?i:-1).filter(i=>i>=0),sec:Math.round(R.ms/1000),dev:DEV};
+  R.saved={state:'saving'};renderResult();
+  try{
+    const d=await apiR('submit',payload);
+    WEB.me=d.me;R.saved={state:'ok',score:d.score,id:d.id};
+  }catch(e){R.saved={state:'err',msg:e.message}}
+  if(!$('#resultView').hidden)renderResult();
+}
+function saveNote(){
+  if(!R||!R.mock)return '';
+  if(R.view)return `<div class="savenote ok">${esc(R.view.cls)} ${esc(R.view.seat)}${R.view.seat?'號':''} ${esc(R.view.name)}　${fdt(R.view.t)} 的學科模擬試題</div>`;
+  const s=R.saved||{};
+  if(s.state==='saving')return '<div class="savenote">成績儲存中，請不要關閉網頁…</div>';
+  if(s.state==='err')return `<div class="savenote bad">成績沒有存到：${esc(s.msg)} <button class="btn sm" id="resave">再送一次</button></div>`;
+  if(s.state==='ok'){
+    const ts=(WEB.me&&WEB.me.tasks)||[];
+    const lines=ts.map(t=>{const p=t.progress;return p.done?`🎉 任務「${esc(t.name)}」已完成！`:`任務「${esc(t.name)}」：已達成 ${p.reached} / ${t.times} 次`}).join('<br>');
+    return `<div class="savenote ok">成績已記錄（${s.score} 分）。${lines?'<br>'+lines:''}</div>`;
+  }
+  return '';
+}
+
+/* ---------- 老師：任務成績 ---------- */
+let RES=null,resCls='',resOpen=new Set();
+async function loadResults(taskId){
+  show('tres');busy($('#tresView'));
+  try{RES=await apiR('t_results',{taskId:taskId||(RES&&RES.task&&RES.task.id)||''});renderResults()}
+  catch(e){errBox($('#tresView'),e,()=>loadResults(taskId))}
+}
+function stLabel(p){if(!p)return '';if(p.done)return '<span class="pill ok">完成</span>';if(p.expired)return '<span class="pill no">未完成（已截止）</span>';if(p.tries)return '<span class="pill mid">進行中</span>';return '<span class="pill no">還沒做</span>'}
+function renderResults(){
+  const t=RES.task;
+  if(!t){$('#tresView').innerHTML='<div class="panel"><h2>還沒有任務</h2><p class="hint">到「任務設定」新增一個任務。</p></div>';return}
+  const classes=[...new Set(RES.students.map(s=>s.cls))];
+  if(resCls&&!classes.includes(resCls))resCls='';
+  const list=RES.students.filter(s=>!resCls||s.cls===resCls).sort((a,b)=>classes.indexOf(a.cls)-classes.indexOf(b.cls)||a.seat-b.seat);
+  const nd=list.filter(s=>s.progress.done).length,ng=list.filter(s=>!s.progress.done&&s.progress.tries).length,nn=list.length-nd-ng;
+  const anyShared=list.some(s=>s.attempts.some(a=>a.shared&&a.shared.length));
+  $('#tresView').innerHTML=`<div class="panel">
+  <div class="rtool"><label class="lbl2">任務 <select id="rTask">${RES.tasks.map(x=>`<option value="${x.id}" ${x.id===t.id?'selected':''}>${esc(x.name)}${x.active?'':'（停用）'}</option>`).join('')}</select></label>
+  <label class="lbl2">班級 <select id="rCls"><option value="">全部</option>${classes.map(c=>`<option ${c===resCls?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+  <span class="pill ok">已完成 ${nd} 人</span><span class="pill mid">進行中 ${ng} 人</span><span class="pill no">還沒完成 ${nn} 人</span>
+  <span class="sp"></span><button class="btn" id="rRefresh">重新整理</button><button class="btn primary" id="rXlsx">匯出 Excel</button></div>
+  <div class="hint">${t.mode==='consec'?'連續':'任意'} ${t.times} 次達 ${t.pass} 分${t.start?'・'+fdate(t.start)+' 起':''}${t.end?'・截止 '+fdate(t.end):''}・班級：${t.classes.join('、')||'全部'}。綠色分數＝達 ${t.pass} 分。點學生那一列可以看每一次的明細。</div>
+  ${anyShared?'<div class="devwarn">⚠ 有作答紀錄和其他學生用的是同一台手機／電腦交卷（紅色 ⚠），可能是別人代考，點開那位學生看是跟誰同一台。</div>':''}
+  <div class="tw"><table class="dt rt"><tr><th>班級</th><th>座號</th><th>姓名</th><th>狀態</th><th>達標</th><th>作答次數</th><th>每次分數（新→舊）</th><th>最高分</th><th>完成時間</th></tr>
+  ${list.map(s=>{const p=s.progress,op=resOpen.has(s.email),sh=s.attempts.some(a=>a.shared&&a.shared.length);
+    return `<tr class="srow" data-em="${s.email}"><td>${esc(s.cls)}</td><td>${s.seat}</td><td>${esc(s.name)}${sh?' <b class="dw">⚠</b>':''}</td><td>${stLabel(p)}</td><td>${p.reached} / ${t.times}</td><td>${s.attempts.length}</td>
+    <td class="scs">${s.attempts.slice(0,8).map(a=>`<span class="${a.score>=t.pass?'s-ok':'s-bad'}">${a.score}${a.shared&&a.shared.length?'<b class="dw">⚠</b>':''}</span>`).join('、')||'—'}${s.attempts.length>8?'…':''}</td>
+    <td>${s.attempts.length?Math.max(...s.attempts.map(a=>a.score)):'—'}</td><td>${p.done?fdt(p.doneAt):'—'}</td></tr>
+    ${op?`<tr class="drow"><td colspan="9">${s.attempts.length?`<table class="dt in"><tr><th>第幾次</th><th>時間</th><th>分數</th><th>作答時間</th><th>同一台裝置</th><th></th></tr>${s.attempts.map((a,i)=>`<tr><td>${s.attempts.length-i}</td><td>${fdt(a.t)}</td><td class="${a.score>=t.pass?'s-ok':'s-bad'}">${a.score}</td><td>${fsec(a.sec)}</td><td>${a.shared&&a.shared.length?`<b class="dw">⚠ 也交過：${a.shared.map(esc).join('、')}</b>`:'—'}</td><td><button class="btn sm" data-att="${a.id}">看作答</button></td></tr>`).join('')}</table>`:'<span class="hint">還沒有作答紀錄</span>'}</td></tr>`:''}`}).join('')}
+  </table></div></div>`;
+  $('#rTask').onchange=e=>loadResults(e.target.value);
+  $('#rCls').onchange=e=>{resCls=e.target.value;renderResults()};
+  $('#rRefresh').onclick=()=>loadResults(t.id);
+  $('#rXlsx').onclick=()=>exportResults(list,t);
+  $('#tresView').querySelectorAll('.srow').forEach(r=>r.onclick=()=>{const e=r.dataset.em;resOpen.has(e)?resOpen.delete(e):resOpen.add(e);renderResults()});
+  $('#tresView').querySelectorAll('[data-att]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();openAttempt(b.dataset.att,'tres')});
+}
+
+/* ---------- Excel（中文標楷體、英數 Times New Roman） ---------- */
+function xRuns(s){s=String(s);return s.match(/[\x00-\x7f]+|[^\x00-\x7f]+/g)?.map(p=>`<r><rPr><rFont val="${/^[\x00-\x7f]+$/.test(p)?'Times New Roman':'標楷體'}"/><sz val="12"/></rPr><t xml:space="preserve">${x(p)}</t></r>`).join('')||''}
+function colName(i){let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s}
+function makeXlsx(sheetName,rows,widths){
+  const sd=rows.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>{const ref=colName(ci)+(ri+1);const st=ri===0?1:0;if(v===''||v==null)return `<c r="${ref}" s="${st}"/>`;if(typeof v==='number')return `<c r="${ref}" s="${st}"><v>${v}</v></c>`;return `<c r="${ref}" t="inlineStr" s="${st}"><is>${xRuns(v)}</is></c>`}).join('')}</row>`).join('');
+  const cols=widths?`<cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols>`:'';
+  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>${cols}<sheetData>${sd}</sheetData></worksheet>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="12"/><name val="Times New Roman"/></font><font><b/><sz val="12"/><name val="Times New Roman"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCEDEA"/></patternFill></fill></fills><borders count="2"><border/><border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf fontId="0" fillId="0" borderId="1" applyBorder="1"><alignment vertical="center"/></xf><xf fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf></cellXfs></styleSheet>`;
+  const wb=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${x(sheetName)}" sheetId="1" r:id="rId1"/></sheets></workbook>`;
+  const wbr=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+  const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`;
+  const root=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+  const blob=makeZip([{name:'[Content_Types].xml',data:ct},{name:'_rels/.rels',data:root},{name:'xl/workbook.xml',data:wb},{name:'xl/_rels/workbook.xml.rels',data:wbr},{name:'xl/styles.xml',data:styles},{name:'xl/worksheets/sheet1.xml',data:sheet}]);
+  return new Blob([blob],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function saveBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function exportResults(list,t){
+  const maxN=Math.max(0,...list.map(s=>s.attempts.length));
+  const head=['班級','座號','姓名','學號','狀態','達標次數','作答次數','最高分','完成時間'];
+  for(let i=1;i<=maxN;i++)head.push(`第${i}次分數`,`第${i}次時間`);
+  const rows=[head];
+  list.forEach(s=>{const p=s.progress;const st=p.done?'完成':p.expired?'未完成（已截止）':p.tries?'進行中':'還沒做';
+    const r=[s.cls,s.seat,s.name,s.sid,st,`${p.reached}/${t.times}`,s.attempts.length,s.attempts.length?Math.max(...s.attempts.map(a=>a.score)):'',p.done?fdt(p.doneAt):''];
+    [...s.attempts].reverse().forEach(a=>{r.push(a.score,fdt(a.t)+(a.shared&&a.shared.length?' ⚠同裝置：'+a.shared.join('、'):''))});rows.push(r)});
+  const d=new Date();
+  saveBlob(makeXlsx('任務成績',rows,[9,6,10,10,16,10,10,9,13].concat(Array(maxN*2).fill(12))),`${t.name}_成績_${d.getMonth()+1}${pad2(d.getDate())}.xlsx`);
+}
+
+/* ---------- 老師：任務設定 ---------- */
+let TK=null,tkEdit=null;
+async function loadTasks(){show('ttask');busy($('#ttaskView'));try{TK=await apiR('t_tasks');renderTasks()}catch(e){errBox($('#ttaskView'),e,loadTasks)}}
+function renderTasks(){
+  const today=new Date();const td=`${today.getFullYear()}-${pad2(today.getMonth()+1)}-${pad2(today.getDate())}`;
+  const e=tkEdit;
+  $('#ttaskView').innerHTML=`<div class="setup"><div class="panel"><h2>任務列表</h2>
+  ${TK.tasks.length?TK.tasks.map(t=>`<div class="tkrow"><div><b>${esc(t.name)}</b> ${t.active?'<span class="pill ok">啟用</span>':'<span class="pill no">停用</span>'}<div class="hint">${t.mode==='consec'?'連續':'任意'} ${t.times} 次達 ${t.pass} 分・${t.classes.join('、')||'全部班級'}${t.start?'・'+fdate(t.start)+' 起':''}${t.end?'・截止 '+fdate(t.end):''}</div></div><button class="btn sm" data-ed="${t.id}">編輯</button></div>`).join(''):'<div class="empty">還沒有任務</div>'}
+  <div class="actions"><button class="btn primary" id="tkNew">＋ 新增任務</button></div>
+  <h2 style="margin-top:22px">作答限時</h2>
+  <div class="numrow" style="margin-top:8px">學科模擬試題每題 <input id="secPQ" class="num" type="number" min="0" max="600" value="${TK.settings.secPerQ}"> 秒 <button class="btn" id="secSave">儲存</button></div>
+  <div class="hint">時間到自動跳下一題、不能回上一題。填 0 就不限時。只影響學科模擬試題，自由練習不限時。</div><div id="secMsg" class="hint"></div>
+  </div>
+  <div class="panel" id="tkForm">${e?`<h2>${e.id?'編輯任務':'新增任務'}</h2>
+  <div class="field"><label class="lbl" for="tkName">任務名稱</label><input id="tkName" class="text" value="${esc(e.name)}"></div>
+  <div class="numrow" style="margin-top:12px"><label>及格分數 <input id="tkPass" class="num" type="number" min="0" max="100" value="${e.pass}"></label><label>需要次數 <input id="tkTimes" class="num" type="number" min="1" max="20" value="${e.times}"></label></div>
+  <div class="field"><span class="lbl">算法</span><label class="check" style="margin:0"><input type="radio" name="tkMode" value="any" ${e.mode!=='consec'?'checked':''}>任意 N 次達標（不必連續）</label><label class="check" style="margin-top:4px"><input type="radio" name="tkMode" value="consec" ${e.mode==='consec'?'checked':''}>連續 N 次達標（中間沒過就重算）</label></div>
+  <div class="numrow" style="margin-top:12px"><label>開始日 <input id="tkStart" class="text" type="date" style="width:auto" value="${e.start||''}"></label><label>截止日 <input id="tkEnd" class="text" type="date" style="width:auto" value="${e.end||''}"></label></div>
+  <div class="hint">開始日之前、截止日之後的作答不算進這個任務；截止日空白＝不設截止。</div>
+  <div class="field"><span class="lbl">指定班級</span><div class="seg">${TK.classes.map(c=>`<label class="check" style="margin:0 12px 0 0"><input type="checkbox" class="tkCls" value="${esc(c)}" ${e.classes.includes(c)?'checked':''}>${esc(c)}</label>`).join('')||'<span class="hint">學生名單還沒有班級</span>'}</div></div>
+  <label class="check"><input type="checkbox" id="tkActive" ${e.active?'checked':''}>啟用（學生首頁會看到這個任務）</label>
+  <div class="actions"><button class="btn primary" id="tkSave">儲存任務</button><button class="btn" id="tkCancel">取消</button>${e.id?'<span class="sp"></span><button class="btn danger" id="tkDel">刪除任務</button>':''}</div><div id="tkMsg"></div>`:'<h2>任務內容</h2><p class="hint">按左邊的「編輯」或「新增任務」。</p>'}</div></div>`;
+  $('#ttaskView').querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{tkEdit={...TK.tasks.find(t=>t.id===b.dataset.ed)};renderTasks()});
+  $('#tkNew').onclick=()=>{tkEdit={id:'',name:'學科模擬試題達 70 分 2 次',pass:70,times:2,mode:'any',start:td,end:'',classes:[...TK.classes],active:true};renderTasks()};
+  $('#secSave').onclick=async()=>{$('#secMsg').textContent='儲存中…';try{TK.settings=await apiR('t_saveSettings',{settings:{secPerQ:+$('#secPQ').value}});if(WEB.me)WEB.me.settings=TK.settings;$('#secMsg').textContent=`已儲存：每題 ${TK.settings.secPerQ} 秒。`}catch(err){$('#secMsg').textContent=err.message}};
+  if(!e)return;
+  $('#tkCancel').onclick=()=>{tkEdit=null;renderTasks()};
+  $('#tkSave').onclick=async()=>{
+    const t={id:e.id,name:$('#tkName').value,pass:+$('#tkPass').value,times:+$('#tkTimes').value,mode:document.querySelector('[name=tkMode]:checked').value,start:$('#tkStart').value,end:$('#tkEnd').value,classes:[...document.querySelectorAll('.tkCls:checked')].map(x=>x.value),active:$('#tkActive').checked};
+    if(!t.name.trim()){$('#tkMsg').innerHTML='<p class="warn">請填任務名稱。</p>';return}
+    $('#tkMsg').innerHTML='<p class="hint">儲存中…</p>';
+    try{const d=await apiR('t_saveTask',{task:t});TK.tasks=d.tasks;tkEdit=null;renderTasks();alert2('任務已儲存。')}catch(err){$('#tkMsg').innerHTML=`<p class="warn">${esc(err.message)}</p>`}
+  };
+  if($('#tkDel'))$('#tkDel').onclick=()=>{$('#tkMsg').innerHTML=`<div class="confirm"><p>刪除任務後，學生首頁不會再顯示；作答紀錄不會刪掉。確定刪除「${esc(e.name)}」？</p><div class="navbtns"><button class="btn danger" id="tkDelYes">刪除</button><button class="btn" id="tkDelNo">取消</button></div></div>`;
+    $('#tkDelNo').onclick=()=>$('#tkMsg').innerHTML='';
+    $('#tkDelYes').onclick=async()=>{try{const d=await apiR('t_deleteTask',{id:e.id});TK.tasks=d.tasks;tkEdit=null;renderTasks()}catch(err){$('#tkMsg').innerHTML=`<p class="warn">${esc(err.message)}</p>`}}};
+}
+
+/* ---------- 老師：學生名單 ---------- */
+let ST=null,stSel=new Set(),stPreview=null;
+async function loadStudents(){show('tstu');busy($('#tstuView'));try{ST=await apiR('t_students');renderStudents()}catch(e){errBox($('#tstuView'),e,loadStudents)}}
+function parseRosterText(text){
+  const out=[];let cls='';
+  String(text||'').split(/\r?\n/).forEach(line=>{
+    const t=line.trim();if(!t)return;
+    const cells=t.split(/[\t,，]+|\s+/).filter(Boolean);
+    const si=cells.findIndex(c=>/^\d{5,}$/.test(c));
+    if(si<0){if(cells.length===1||!/\d/.test(t))cls=t.replace(/[：:]$/,'');return}
+    const sid=cells[si],rest=cells.filter((c,i)=>i!==si);
+    const cc=rest.find(v=>/^(加|烘焙|食|夜)/.test(v)&&v.length<=6&&!/^\d+$/.test(v));
+    if(cc)cls=cc;
+    const names=rest.filter(v=>v!==cc&&!/^\d+$/.test(v)&&!/@/.test(v));
+    const seatCell=rest.find(v=>/^\d{1,2}$/.test(v));
+    const name=names[names.length-1]||'';
+    if(cls&&name)out.push({cls,seat:seatCell?+seatCell:+sid.slice(-2),name,sid,email:sid+'@ylvs.tw'});
+  });
+  return out;
+}
+function renderStudents(){
+  const by={};ST.forEach(s=>(by[s.cls]=by[s.cls]||[]).push(s));
+  $('#tstuView').innerHTML=`<div class="setup"><div class="panel"><h2>學生名單（${ST.length} 人）</h2>
+  <div class="hint">學生用「學號@ylvs.tw」的學校帳號登入；不在名單裡的帳號登不進來。</div>
+  ${Object.keys(by).map(c=>`<div class="group"><div class="ghead"><input type="checkbox" class="stAll" data-c="${esc(c)}">${esc(c)}<span class="tot">${by[c].length} 人</span></div>
+  <div class="tw"><table class="dt"><tr><th></th><th>座號</th><th>姓名</th><th>學號</th><th>登入帳號</th></tr>${by[c].sort((a,b)=>a.seat-b.seat).map(s=>`<tr><td><input type="checkbox" class="stOne" value="${s.sid}" ${stSel.has(s.sid)?'checked':''}></td><td>${s.seat}</td><td>${esc(s.name)}</td><td>${s.sid}</td><td>${esc(s.email)}</td></tr>`).join('')}</table></div></div>`).join('')||'<div class="empty">名單是空的</div>'}
+  <div class="actions"><button class="btn danger" id="stDel" ${stSel.size?'':'disabled'}>刪除勾選的 ${stSel.size} 位學生</button></div><div id="stDelMsg"></div></div>
+  <div class="panel"><h2>匯入學生</h2>
+  <div class="hint">直接貼上名單（一行一位學生），格式像這樣：班級名稱單獨一行，下面每行「學號　姓名」；或每行「班級　學號　姓名」也可以。座號自動取學號最後兩碼，帳號＝學號@ylvs.tw。同一個學號會更新資料，不會重複。</div>
+  <textarea id="stText" class="text" rows="10" placeholder="加一甲&#10;514101	尤安妮&#10;514102	白芯瑜"></textarea>
+  <div class="actions"><label class="btn" for="stFile">選 Excel 檔</label><input type="file" id="stFile" accept=".xlsx,.xls,.csv" hidden><button class="btn primary" id="stParse">預覽</button></div>
+  <div id="stPrev">${stPreview?`<p><b>讀到 ${stPreview.length} 位學生</b>（${[...new Set(stPreview.map(s=>s.cls))].join('、')}）</p><div class="tw" style="max-height:240px;overflow:auto"><table class="dt"><tr><th>班級</th><th>座號</th><th>姓名</th><th>學號</th></tr>${stPreview.map(s=>`<tr><td>${esc(s.cls)}</td><td>${s.seat}</td><td>${esc(s.name)}</td><td>${s.sid}</td></tr>`).join('')}</table></div><div class="actions"><button class="btn primary" id="stImport">確定匯入</button></div>`:''}</div><div id="stMsg"></div></div></div>`;
+  $('#tstuView').querySelectorAll('.stOne').forEach(b=>b.onchange=()=>{b.checked?stSel.add(b.value):stSel.delete(b.value);renderStudents()});
+  $('#tstuView').querySelectorAll('.stAll').forEach(b=>{const ids=by[b.dataset.c].map(s=>s.sid);b.checked=ids.every(i=>stSel.has(i));b.onchange=()=>{ids.forEach(i=>b.checked?stSel.add(i):stSel.delete(i));renderStudents()}});
+  $('#stParse').onclick=()=>{stPreview=parseRosterText($('#stText').value);const keep=$('#stText').value;renderStudents();$('#stText').value=keep;if(!stPreview.length)$('#stMsg').innerHTML='<p class="warn">沒有讀到學生，請確認每行有學號和姓名。</p>'};
+  $('#stFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#stMsg').innerHTML='<p class="hint">讀取中…</p>';
+    try{await loadXlsxLib();const wb=XLSX.read(await f.arrayBuffer());const ws=wb.Sheets[wb.SheetNames[0]];const rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:false});
+      const txt=rows.map(r=>r.filter(c=>c!=null&&String(c).trim()!=='').join('\t')).join('\n');$('#stText').value=txt;$('#stMsg').innerHTML='';$('#stParse').click()}
+    catch(err){$('#stMsg').innerHTML='<p class="warn">Excel 讀不到，請改用複製貼上。</p>'}};
+  if($('#stImport'))$('#stImport').onclick=async()=>{$('#stMsg').innerHTML='<p class="hint">匯入中…</p>';try{const d=await apiR('t_importStudents',{rows:stPreview});ST=d.list;stPreview=null;renderStudents();alert2(`匯入完成：新增 ${d.added} 位、更新 ${d.updated} 位。`)}catch(err){$('#stMsg').innerHTML=`<p class="warn">${esc(err.message)}</p>`}};
+  $('#stDel').onclick=()=>{$('#stDelMsg').innerHTML=`<div class="confirm"><p>確定把 ${stSel.size} 位學生從名單刪除？他們就不能登入了（作答紀錄保留）。</p><div class="navbtns"><button class="btn danger" id="stDelYes">刪除</button><button class="btn" id="stDelNo">取消</button></div></div>`;
+    $('#stDelNo').onclick=()=>$('#stDelMsg').innerHTML='';
+    $('#stDelYes').onclick=async()=>{try{ST=await apiR('t_deleteStudents',{ids:[...stSel]});stSel.clear();renderStudents()}catch(err){$('#stDelMsg').innerHTML=`<p class="warn">${esc(err.message)}</p>`}}};
+}
+function loadXlsxLib(){return window.XLSX?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+
+/* ---------- 老師：老師帳號 ---------- */
+let TC=null;
+async function loadTeachers(){show('ttch');busy($('#ttchView'));try{TC=await apiR('t_teachers');renderTeachers()}catch(e){errBox($('#ttchView'),e,loadTeachers)}}
+function renderTeachers(){
+  $('#ttchView').innerHTML=`<div class="panel" style="max-width:680px"><h2>老師帳號</h2><div class="hint">老師可以看所有學生成績、設定任務、出考卷。帳號要是 @ylvs.tw。</div>
+  <div class="tw"><table class="dt"><tr><th>信箱</th><th>姓名</th><th></th></tr><tr><td>${esc(TC.owner)}</td><td>陳盈愷（系統擁有者）</td><td></td></tr>
+  ${TC.list.map(t=>`<tr><td>${esc(t.email)}</td><td>${esc(t.name)}</td><td><button class="btn sm danger" data-rm="${esc(t.email)}">移除</button></td></tr>`).join('')}</table></div>
+  <div class="numrow" style="margin-top:14px"><input id="tcEmail" class="text" style="max-width:240px" placeholder="xxxxx@ylvs.tw"><input id="tcName" class="text" style="max-width:140px" placeholder="姓名"><button class="btn primary" id="tcAdd">新增老師</button></div><div id="tcMsg"></div></div>`;
+  $('#tcAdd').onclick=async()=>{$('#tcMsg').innerHTML='<p class="hint">新增中…</p>';try{TC=await apiR('t_addTeacher',{email:$('#tcEmail').value,name:$('#tcName').value});renderTeachers()}catch(err){$('#tcMsg').innerHTML=`<p class="warn">${esc(err.message)}</p>`}};
+  $('#ttchView').querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{try{TC=await apiR('t_removeTeacher',{email:b.dataset.rm});renderTeachers()}catch(err){alert2(err.message)}});
+}
+
+/* ---------- 開機 ---------- */
+WEB.boot=async function(){
+  initSetupControls();renderMode();renderScope();
+  if(!WEB.sess){loginScreen('');return}
+  hideNav();show('login');$('#loginMsg').className='lmsg';$('#loginMsg').textContent='登入中…';$('#gbtn').innerHTML='';
+  try{WEB.me=await api('me');enter()}catch(e){loginScreen(e.auth?'':e.message)}
+};
+
+/* ---------- theme ---------- */
+function applyTheme(th){
+  if(th==='light'||th==='dark')document.documentElement.setAttribute('data-theme',th);else document.documentElement.removeAttribute('data-theme');
+  document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===th)));
+}
+let TH='auto';try{TH=localStorage.getItem('bake-c-theme')||'auto'}catch(e){}
+applyTheme(TH);
+document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{TH=b.dataset.th;applyTheme(TH);try{localStorage.setItem('bake-c-theme',TH)}catch(e){}});
+
+/* ---------- boot ---------- */
+WEB.boot();
+})();
+</script>
+</body></html>
